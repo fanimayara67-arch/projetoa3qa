@@ -1,6 +1,8 @@
 -- ============================================================================
 -- ILUMINA CORURIPE — Migration 001: Esquema Inicial MySQL
--- MySQL 8+ compatível
+-- MySQL 8+ compatível. Pode ser aplicada de novo sem erro: tabelas e índices usam
+-- CREATE TABLE IF NOT EXISTS (os índices ficam dentro da tabela, porque o MySQL não
+-- aceita CREATE INDEX IF NOT EXISTS). Testada por server/tests/migracoes/.
 -- ============================================================================
 
 -- 1. USUÁRIOS
@@ -19,9 +21,9 @@ CREATE TABLE IF NOT EXISTS sessoes (
   usuario_id  INT          NOT NULL,
   expira_em   TIMESTAMP    NOT NULL,
   criado_em   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
+  FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE,
+  INDEX idx_sessoes_expira (expira_em)
 );
-CREATE INDEX idx_sessoes_expira ON sessoes (expira_em);
 
 -- 3. TENTATIVAS DE LOGIN
 CREATE TABLE IF NOT EXISTS tentativas_login (
@@ -29,9 +31,9 @@ CREATE TABLE IF NOT EXISTS tentativas_login (
   ip          VARCHAR(45)  NOT NULL,
   perfil      VARCHAR(20),
   sucesso     TINYINT(1)   NOT NULL,
-  criado_em   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+  criado_em   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_tentativas_login_ip_tempo (ip, criado_em)
 );
-CREATE INDEX idx_tentativas_login_ip_tempo ON tentativas_login (ip, criado_em);
 
 -- 4. POSTES
 CREATE TABLE IF NOT EXISTS postes (
@@ -58,7 +60,7 @@ CREATE TABLE IF NOT EXISTS postes (
 
 -- 5. CHAMADOS
 CREATE TABLE IF NOT EXISTS chamados (
-  id           UUID PRIMARY KEY,
+  id           CHAR(36) PRIMARY KEY,   -- UUID gerado no celular (o MySQL não tem o tipo UUID)
   protocolo    VARCHAR(30) UNIQUE NOT NULL,
   tipo         VARCHAR(40) NOT NULL,
   status       VARCHAR(20) NOT NULL DEFAULT 'aberto'
@@ -74,10 +76,10 @@ CREATE TABLE IF NOT EXISTS chamados (
   poste_id     VARCHAR(20) REFERENCES postes (id),
   user_agent   VARCHAR(180),
   criado_em    TIMESTAMP NOT NULL,
-  recebido_em  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  recebido_em  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_chamados_status (status),
+  INDEX idx_chamados_poste (poste_id)
 );
-CREATE INDEX IF NOT EXISTS idx_chamados_status ON chamados (status);
-CREATE INDEX IF NOT EXISTS idx_chamados_poste  ON chamados (poste_id);
 
 -- 6. TENTATIVAS DE ATENDIMENTO
 CREATE TABLE IF NOT EXISTS tentativas (
@@ -89,9 +91,9 @@ CREATE TABLE IF NOT EXISTS tentativas (
   latitude     NUMERIC(9,6),
   longitude    NUMERIC(9,6),
   foto_url     VARCHAR(500),
-  criado_em    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+  criado_em    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_tentativas_chamado (chamado_id)
 );
-CREATE INDEX IF NOT EXISTS idx_tentativas_chamado ON tentativas (chamado_id);
 
 -- 7. FECHAMENTOS
 CREATE TABLE IF NOT EXISTS fechamentos (
