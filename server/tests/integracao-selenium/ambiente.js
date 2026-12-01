@@ -41,55 +41,24 @@ const CHAMADOS = [
   { n: 1, protocolo: 'IC-261127-SEL01', tipo: 'apagado', poste: 'P-0101' },
   { n: 2, protocolo: 'IC-261127-SEL02', tipo: 'piscando', poste: 'P-0102' },
   { n: 3, protocolo: 'IC-261127-SEL03', tipo: 'queimada', poste: 'P-0103' },
-  { n: 4, protocolo: 'IC-261127-SEL04', tipo: 'apagado', poste: 'P-0101' }
+  { n: 4, protocolo: 'IC-261127-SEL04', tipo: 'apagado', poste: 'P-0101' },
+  { n: 5, protocolo: 'IC-261127-SEL05', tipo: 'apagado', poste: 'P-0102' },
+  { n: 6, protocolo: 'IC-261127-SEL06', tipo: 'piscando', poste: 'P-0103' }
 ];
 const ITEM_ESTOQUE = { nome: 'Lâmpada LED 100W (teste)', saldo: 50, minimo: 5 };
+/** Material cadastrado pela tela no SEL-15 (o nome bate com o item "Reator" de "Materiais usados nesta OS"). */
+const MATERIAL = { nome: 'Reator', unidade: 'un', saldo: 10, minimo: 2 };
 const FOTO_DATA_URL = 'data:image/png;base64,' + fs.readFileSync(path.join(PUBLIC, 'icon-192.png')).toString('base64');
 
 /* ───────────── Banco ───────────── */
 
-const DDL = [
-  `CREATE TABLE IF NOT EXISTS postes (
-    id VARCHAR(50) PRIMARY KEY, codigo VARCHAR(50) NULL, bairro VARCHAR(120) NULL, rua VARCHAR(200) NULL,
-    referencia VARCHAR(255) NULL, endereco VARCHAR(255) NULL, latitude DECIMAL(10, 7) NULL, longitude DECIMAL(10, 7) NULL,
-    braco VARCHAR(100) NULL, luminaria VARCHAR(100) NULL, reator VARCHAR(100) NULL, fotosensor VARCHAR(100) NULL,
-    porta_fusivel VARCHAR(100) NULL, fusivel VARCHAR(100) NULL, cabo VARCHAR(100) NULL, conector VARCHAR(100) NULL,
-    foto_ref_url TEXT NULL, obs TEXT NULL, atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
-  `CREATE TABLE IF NOT EXISTS chamados (
-    id VARCHAR(36) PRIMARY KEY, protocolo VARCHAR(40) NOT NULL UNIQUE, tipo VARCHAR(40) NOT NULL,
-    status VARCHAR(30) NOT NULL DEFAULT 'aberto', latitude DECIMAL(10, 7) NULL, longitude DECIMAL(10, 7) NULL,
-    precisao_m DECIMAL(10, 2) NULL, descricao TEXT NULL, nome VARCHAR(120) NULL, telefone VARCHAR(40) NULL,
-    endereco VARCHAR(255) NULL, foto_url TEXT NULL, poste_id VARCHAR(50) NULL, user_agent VARCHAR(255) NULL,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
-  `CREATE TABLE IF NOT EXISTS fechamentos (
-    id INT AUTO_INCREMENT PRIMARY KEY, operacao_id VARCHAR(36) NOT NULL UNIQUE, chamado_id VARCHAR(36) NOT NULL,
-    tecnico_id INT NULL, status VARCHAR(50) NOT NULL, servico TEXT NULL, referencia VARCHAR(255) NULL,
-    latitude DECIMAL(10, 7) NULL, longitude DECIMAL(10, 7) NULL, foto_url TEXT NULL,
-    administrativo TINYINT(1) NOT NULL DEFAULT 0, informante VARCHAR(120) NULL, justificativa TEXT NULL,
-    data_fechamento TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
-  `CREATE TABLE IF NOT EXISTS tentativas (
-    id INT AUTO_INCREMENT PRIMARY KEY, operacao_id VARCHAR(36) NOT NULL UNIQUE, chamado_id VARCHAR(36) NOT NULL,
-    tecnico_id INT NULL, motivo TEXT NOT NULL, latitude DECIMAL(10, 7) NULL, longitude DECIMAL(10, 7) NULL,
-    foto_url TEXT NULL, criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
-  `CREATE TABLE IF NOT EXISTS itens_estoque (
-    id INT AUTO_INCREMENT PRIMARY KEY, nome VARCHAR(120) NOT NULL UNIQUE, unidade VARCHAR(20) NOT NULL DEFAULT 'un',
-    saldo DECIMAL(12, 2) NOT NULL DEFAULT 0, minimo DECIMAL(12, 2) NOT NULL DEFAULT 0,
-    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
-  `CREATE TABLE IF NOT EXISTS fechamento_materiais (
-    fechamento_id INT NOT NULL, item_id INT NOT NULL, quantidade DECIMAL(12, 2) NOT NULL,
-    PRIMARY KEY (fechamento_id, item_id))`,
-  `CREATE TABLE IF NOT EXISTS missoes (
-    id INT AUTO_INCREMENT PRIMARY KEY, data_missao DATE NOT NULL, equipe VARCHAR(120) NOT NULL, obs TEXT NULL,
-    criado_por INT NULL, criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
-  `CREATE TABLE IF NOT EXISTS missao_itens (
-    id INT AUTO_INCREMENT PRIMARY KEY, missao_id INT NOT NULL, item_id INT NOT NULL,
-    qtd_saida DECIMAL(12, 2) NOT NULL, qtd_retorno DECIMAL(12, 2) NULL)`
-];
+/** Migrações oficiais, na ordem: o banco do teste é o mesmo que o deploy cria (DEF-23). */
+const MIGRACOES = ['001_inicial_mysql.sql', '002_fotos_mysql.sql']
+  .map((arquivo) => path.join(RAIZ, 'server/database/migrations', arquivo));
 
 /**
- * Banco do zero: apaga o banco de teste, cria as tabelas de login (script do
- * projeto) e as operacionais (mesma estrutura do teste INT-01 a INT-15) e
- * grava a massa de dados.
+ * Banco do zero: apaga o banco de teste, aplica as migrações oficiais (as mesmas
+ * do deploy), roda o script de login do projeto e grava a massa de dados.
  */
 async function prepararBanco() {
   const mysql = require('mysql2/promise');
@@ -100,15 +69,16 @@ async function prepararBanco() {
   const nome = process.env.DB_NAME;
   if (!/teste|selenium|iluminacao/i.test(nome)) throw new Error(`Banco "${nome}" não parece de teste; abortando para não apagar dados.`);
 
-  const adm = await mysql.createConnection(cfg);
+  const adm = await mysql.createConnection({ ...cfg, multipleStatements: true });
   await adm.query(`DROP DATABASE IF EXISTS \`${nome}\``);
-  await adm.query(`CREATE DATABASE \`${nome}\``);
+  await adm.query(`CREATE DATABASE \`${nome}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+  await adm.query(`USE \`${nome}\``);
+  for (const arquivo of MIGRACOES) await adm.query(fs.readFileSync(arquivo, 'utf8'));
   await adm.end();
 
   execFileSync(process.execPath, [path.join(RAIZ, 'server/scripts/setup-auth-mysql.js')], { env: process.env, stdio: 'pipe' });
 
   const pool = require('../../src/infrastructure/database/pool');
-  for (const sql of DDL) await pool.query(sql);
 
   const { gerarHashPin } = require('../../src/infrastructure/security/hashPin');
   await pool.query("INSERT INTO usuarios (nome, perfil, pin_hash, ativo) VALUES ('Gestor QA', 'gestor', ?, 1)", [await gerarHashPin(PIN.gestor)]);
@@ -142,7 +112,8 @@ function configJs() {
 async function subirServidor() {
   const { criarApp } = require('../../src/app');
   const app = criarApp();
-  const estado = { semInternet: false, pedidosApi: [] };
+  // recusarReportes: a API responde 503 ao POST /api/chamados (servidor fora do ar), usado no SEL-25.
+  const estado = { semInternet: false, recusarReportes: false, pedidosApi: [] };
 
   const srv = http.createServer(async (req, res) => {
     // "Sem internet": a conexão cai sem resposta, inclusive para o service worker.
@@ -151,8 +122,14 @@ async function subirServidor() {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname.startsWith('/api')) {
       estado.pedidosApi.push({ metodo: req.method, caminho: url.pathname, tipo: req.headers['content-type'] || '' });
+      if (estado.recusarReportes && req.method === 'POST' && url.pathname === '/api/chamados') {
+        res.writeHead(503, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ success: false, ok: false, error: { codigo: 'FORA_DO_AR', mensagem: 'Servidor indisponível.' } }));
+      }
       return app.handle(req, res);
     }
+    // As fotos são entregues pela API, como no site publicado (repasse de /uploads/*).
+    if (url.pathname.startsWith('/uploads/')) return app.handle(req, res);
     if (url.pathname === '/shared/config.js' || url.pathname === '/shared/infrastructure/config.js') {
       res.writeHead(200, { 'Content-Type': TIPOS['.js'], 'Cache-Control': 'no-store' });
       return res.end(configJs());
@@ -182,7 +159,7 @@ async function semearChamados(url) {
     const corpo = {
       id: `5e1e0000-0000-4000-8000-00000000000${c.n}`, protocolo: c.protocolo, timestamp: new Date().toISOString(),
       tipo: c.tipo, lat: p.lat, lng: p.lng, acc: 8, foto_base64: FOTO_DATA_URL,
-      descricao: `Chamado de teste ${c.n}`, nome: 'Cidadão QA', tel: '', endereco: p.rua
+      descricao: `Chamado de teste ${c.n}`, nome: 'Cidadão QA', tel: '', endereco: p.rua, poste_id: p.id
     };
     const r = await fetch(`${url}/api/chamados`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
     if (r.status >= 300) throw new Error(`Falha ao semear ${c.protocolo}: HTTP ${r.status} ${await r.text()}`);
@@ -191,4 +168,4 @@ async function semearChamados(url) {
   return criados;
 }
 
-module.exports = { prepararBanco, subirServidor, semearChamados, PIN, CORURIPE, CHAMADOS, POSTES, ITEM_ESTOQUE, RAIZ };
+module.exports = { prepararBanco, subirServidor, semearChamados, PIN, CORURIPE, CHAMADOS, POSTES, ITEM_ESTOQUE, MATERIAL, RAIZ };

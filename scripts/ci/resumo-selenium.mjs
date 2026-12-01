@@ -11,11 +11,21 @@ const arquivo = join(pasta, 'resultados.json');
 
 const celula = (texto) => String(texto ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
+/** Placar: os casos "todo" de defeitos conhecidos não contam como reprovados (não barram o CI). */
+function placar(r) {
+  const conhecidos = r.defeitosConhecidos || 0;
+  const verificados = r.total - conhecidos;
+  let texto = `**${r.aprovados} de ${verificados} casos aprovados**`;
+  if (r.reprovados) texto += ` — ${r.reprovados} reprovado(s)`;
+  if (conhecidos) texto += `\n\n⚠️ ${conhecidos} caso(s) demonstram defeitos conhecidos, ainda abertos (rodam como *todo*: aparecem aqui, mas não barram o PR).`;
+  return texto;
+}
+
 export function montarResumo(r) {
   const linhas = [
     '## Selenium: tela → API Node → MySQL',
     '',
-    `**${r.aprovados} de ${r.total} casos aprovados**${r.reprovados ? ` — ${r.reprovados} reprovado(s)` : ''}`,
+    placar(r),
     '',
     `${celula(r.ferramenta)}`,
     '',
@@ -23,7 +33,9 @@ export function montarResumo(r) {
     '|---|---|---|---|'
   ];
   for (const c of r.casos) {
-    const resultado = c.resultado === 'Aprovado' ? '✅ Aprovado' : `❌ Reprovado: ${celula(c.erro)}`;
+    const resultado = c.resultado === 'Aprovado' ? '✅ Aprovado'
+      : c.resultado === 'Defeito conhecido' ? `⚠️ Defeito conhecido (${celula(c.defeito)}): ${celula(c.erro)}`
+        : `❌ Reprovado: ${celula(c.erro)}`;
     linhas.push(`| ${c.id} | ${celula(c.titulo)} | ${resultado} | ${(c.duracaoMs / 1000).toFixed(1)} s |`);
   }
   linhas.push('', 'As capturas de tela de cada caso estão no artefato **evidencias-selenium**, no fim desta página.');
