@@ -1,0 +1,31 @@
+
+> ilumina-coruripe@2.0.0 test:selenium
+> node --test --test-concurrency=1 --test-reporter=spec server/tests/integracao-selenium/integracao.selenium.js
+
+▶ App do cidadão → API Node → MySQL
+  ✔ SEL-01 Reporte feito com internet é gravado no MySQL (11348.29506ms)
+  ✔ SEL-02 Reporte feito sem internet fica no aparelho e chega ao MySQL quando a internet volta (7033.49762ms)
+  ✔ SEL-03 Link com parâmetros (ex.: compartilhado no WhatsApp) abre o app sem internet (5983.777311ms)
+✔ App do cidadão → API Node → MySQL (24926.684741ms)
+▶ Painel do técnico → API Node → MySQL
+  ✔ SEL-04 Login do técnico pelo PIN abre o painel e grava a sessão no MySQL (949.090808ms)
+  ✔ SEL-05 A lista do painel mostra exatamente os chamados abertos do MySQL (157.823419ms)
+  ✔ SEL-06 Fechamento feito com internet é gravado no MySQL e fecha o chamado (2052.376444ms)
+  ✔ SEL-07 Fechamento feito sem internet fica no aparelho e é gravado uma vez quando a internet volta (2670.52254ms)
+  ✔ SEL-08 Técnico comum não consegue fazer fechamento administrativo (453.205644ms)
+  ✔ SEL-09 Logout limpa o PIN e o técnico consegue entrar de novo sem recarregar (974.718813ms)
+✔ Painel do técnico → API Node → MySQL (8334.339536ms)
+▶ Gestor e almoxarifado → API Node → MySQL
+  ✔ SEL-10 PIN errado é recusado e a tentativa fica registrada no MySQL (1493.566963ms)
+  ✔ SEL-11 Gestor fecha um chamado administrativamente e o MySQL registra o fechamento sem baixa de estoque (1857.594894ms)
+  ✔ SEL-12 Relatório de postes mostra os postes cadastrados no MySQL (423.170312ms)
+  ✔ SEL-13 Almoxarife entra com o PIN e vê o estoque do MySQL (746.339099ms)
+✔ Gestor e almoxarifado → API Node → MySQL (5724.883817ms)
+ℹ tests 13
+ℹ suites 3
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39188.483512
