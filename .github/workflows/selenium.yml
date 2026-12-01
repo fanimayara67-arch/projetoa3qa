@@ -1,0 +1,90 @@
+# Roda os 13 casos de integração com Selenium (SEL-01 a SEL-13) a cada push no main e a cada
+# PR para o main: o Chrome abre as telas de verdade, a API Node responde e o resultado é
+# conferido direto no MySQL. O resultado aparece no PR como um check (✅ passou / ❌ falhou),
+# a tabela de casos aparece na página da execução e as capturas de tela ficam no artefato
+# "evidencias-selenium".
+name: Selenium
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:   # permite rodar à mão pela aba Actions (botão "Run workflow")
+
+permissions:
+  contents: read
+
+jobs:
+  selenium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # MySQL temporário, criado vazio a cada execução e apagado no fim.
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: 123456   # banco descartável do CI, não é um segredo real
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -p123456"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: 123456
+      DB_NAME: db_iluminacao_selenium   # a suíte apaga e recria este banco a cada execução
+      EVIDENCIAS: evidencias-selenium   # pasta de saída (capturas + resultados.json), fora do docs/
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Instalar dependências do servidor (inclui o selenium-webdriver)
+        run: npm ci --prefix server
+
+      # Chrome e ChromeDriver da mesma versão: o Selenium recusa versões diferentes.
+      - name: Instalar o Chrome e o ChromeDriver
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+          install-chromedriver: true
+
+      - name: Mostrar as versões usadas
+        run: |
+          "${{ steps.chrome.outputs.chrome-path }}" --version
+          "${{ steps.chrome.outputs.chromedriver-path }}" --version
+          echo "$(dirname "${{ steps.chrome.outputs.chromedriver-path }}")" >> "$GITHUB_PATH"
+
+      - name: Rodar os testes de integração com Selenium
+        run: npm run test:selenium
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          SE_OFFLINE: "true"   # usa o ChromeDriver instalado acima, sem o Selenium baixar outro
+
+      # Os passos abaixo rodam mesmo se algum caso falhar, para mostrar o que falhou.
+      - name: Resumo dos casos
+        if: always()
+        run: node scripts/ci/resumo-selenium.mjs "$EVIDENCIAS"
+
+      - name: Guardar as capturas de tela e o resultados.json
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-selenium
+          path: evidencias-selenium
+          retention-days: 30
+          if-no-files-found: warn
