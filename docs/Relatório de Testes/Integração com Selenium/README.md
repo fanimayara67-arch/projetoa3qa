@@ -6,6 +6,52 @@
 - **Ferramenta:** Selenium WebDriver 4.51 (Node.js 24.16) com Google Chrome 158
 - **Disciplina:** Garantia da Qualidade de Software — Projeto A3 (Ilumina Coruripe)
 
+## Atualização de 01/12/2026: 27 casos, rodando sozinhos no GitHub Actions
+
+- **Responsável pela atualização:** João Marcos Lima Chervinski
+- **Versão testada:** `main` em `8fe2437` + PR #23 (Selenium no GitHub Actions) + PR #24 (casos novos)
+- **Ambiente:** MySQL 8.0, Google Chrome 153, Selenium WebDriver 4.51, Node.js 22
+
+Com o PR #23, os casos rodam a cada PR no workflow **Selenium** do GitHub Actions. O PR #24 levou a suíte de 13 para **27 casos**. O que mudou desde a rodada de 27/11:
+
+- Os 5 casos que reprovavam em 27/11 (DEF-01, DEF-14, DEF-15 e DEF-16) passaram a ser aprovados com os PRs #17 a #20.
+- O banco do teste passou a ser criado pelas **migrações oficiais** (as mesmas do deploy). Antes, a suíte copiava as tabelas à mão, e a cópia divergia do código (`missoes.data_missao`). Isso escondia o DEF-23, a migração 001 que não rodava no MySQL (corrigida no PR #23).
+- As fotos ficam no MySQL (`STORAGE_DRIVER=mysql`) e são entregues por `/uploads/fotos/...`, como no site publicado.
+
+| | Resultado (3 execuções completas seguidas, todas iguais) |
+|---|---|
+| Casos | **27** |
+| Aprovados | **24 de 24** casos de fluxo |
+| Defeitos conhecidos | **3** (SEL-25, SEL-26 e SEL-27), que reproduzem o DEF-03, o DEF-09 e o DEF-10 |
+| Reprovados | 0 |
+
+### Casos novos
+
+| ID | O que testa | Resultado |
+|---|---|---|
+| SEL-14 | A foto enviada pelo cidadão aparece para o técnico, vinda da tabela `fotos` por `/uploads` | ✅ |
+| SEL-15 | O almoxarife cadastra "Reator" (saldo 10, mínimo 2) pela tela e o item é gravado em `itens_estoque` | ✅ |
+| SEL-16 | Saída de 3 reatores para a missão: a missão fica ABERTA e o saldo cai para 7 | ✅ |
+| SEL-17 | Retorno de 1 reator: a missão fica FECHADA com "saiu 3, voltou 1 → usou 2" e o saldo volta para 8 | ✅ |
+| SEL-18 | Uma nova missão leva o saldo ao mínimo (2) e a lista marca "⚠ BAIXO" | ✅ |
+| SEL-19 | Fechamento com 1 Reator em "Materiais usados nesta OS": `fechamento_materiais` registra 1 e o saldo cai uma vez | ✅ |
+| SEL-20 | Tentativa sem resolução ("Não foi possível executar") é gravada e o chamado continua na lista | ✅ |
+| SEL-21 | O histórico do P-0101 mostra a rua e o mesmo número de atendimentos que o MySQL | ✅ |
+| SEL-22 | A busca acha no servidor um chamado já fechado, que não está mais na lista | ✅ |
+| SEL-23 | Depois de 5 PINs errados, o PIN certo é recusado: "Muitas tentativas incorretas de PIN. Aguarde 15 minutos." | ✅ |
+| SEL-24 | O botão "Enviar reporte" fica desabilitado até ter GPS, tipo e foto | ✅ |
+| SEL-25 | Reporte que o servidor recusa 6 vezes continua no aparelho | ⚠️ DEF-03: depois da 6ª recusa a fila vai de 1 para 0, e o reporte some sem chegar ao MySQL |
+| SEL-26 | Com a sessão expirada, o fechamento da fila é enviado depois do novo login | ⚠️ DEF-09: o app pede o PIN, mas depois do login o fechamento continua parado na fila (0 no MySQL) |
+| SEL-27 | Chamado fechado sem internet não aparece mais para ser fechado de novo | ⚠️ DEF-10: depois do fechamento ("Salvo no aparelho"), o chamado continua na lista |
+
+**Como funcionam os casos de defeito conhecido.** Cada um descreve o comportamento **correto**. Enquanto o defeito estiver aberto, o caso falha como *todo* do `node:test`: aparece no relatório e na página do Actions como "⚠️ Defeito conhecido", mas não barra o PR. Quando alguém corrigir o defeito, o caso passa a ser aprovado sem mudar nada no teste.
+
+**Endereço por aparelho.** O limite de logins (8 por minuto) e o bloqueio de PIN (5 erros em 15 minutos) são contados por endereço. Os Chromes dos casos novos se identificam com endereços diferentes (`X-Forwarded-For`), como celulares diferentes na rua. Assim, o SEL-23 bloqueia só o próprio aparelho, e um caso não gasta a cota dos outros.
+
+Evidências: [saídas das 3 execuções](evidencias/pr24/), [tabela que vai para o Actions](evidencias/pr24/resumo-actions.md), [resultados.json](evidencias/pr24/resultados.json) e as [capturas de tela dos casos novos](evidencias/pr24/capturas/).
+
+O texto abaixo é o relatório original de 27/11, mantido como estava.
+
 ## Resumo
 
 Os testes de integração consideram o sistema **completo**: as telas do cidadão e do painel técnico, a API Node e o MySQL, todos reais, sem nenhum dublê entre a tela e o banco. Cada caso começa na tela, controlada pelo Selenium, e termina conferindo o resultado **direto no MySQL**.
