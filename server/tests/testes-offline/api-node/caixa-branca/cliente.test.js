@@ -107,7 +107,7 @@ test('CBN-55 buildPayload: a mensagem do reporte deve levar o id único exigido 
   assert.ok(p.id, `campos enviados: ${Object.keys(p).join(', ')}`);
 });
 
-test('CBN-54 submitReport: o motivo de uma recusa da API deve ser legível', { todo: 'Defeito DEF-12 — o objeto de erro da API vira "[object Object]"' }, async () => {
+test('CBN-54 submitReport: o motivo de uma recusa da API deve ser legível', async () => {
   const { ctx, registro } = d.montarEnvioCidadao({
     endpoint: '/api/chamados',
     enviar: () => ({ success: false, ok: false, error: { codigo: 'JSON_INVALIDO', mensagem: 'JSON inválido no corpo da requisição.' } })

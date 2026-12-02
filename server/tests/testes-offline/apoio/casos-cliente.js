@@ -134,19 +134,19 @@ function registrarCasosCliente(test, servidor) {
     assert.deepEqual(registro.tentativas, [{ id: 1, attempts: 1, lastError: 'network error' }]);
   });
 
-  test(`${id(10)} flushQueue (cidadão): valor limite — com 4 tentativas ainda envia; com 5 descarta sem enviar`, async () => {
+  test(`${id(10)} flushQueue (cidadão): valor limite — reportes continuam sendo enviados após 5 tentativas`, async () => {
     const { ctx, registro } = filaC({ itens: [item('IC-QUATRO', { attempts: 4 }), item('IC-CINCO', { attempts: 5 })] });
     await ctx.flushQueue();
-    assert.deepEqual(registro.envios, ['IC-QUATRO']);
+    assert.deepEqual(registro.envios, ['IC-QUATRO', 'IC-CINCO']);
     assert.deepEqual(registro.apagados.sort(), [1, 2]);
   });
 
-  test(`${id(11)} flushQueue (cidadão): falha ao apagar um item descartado não interrompe a fila`, async () => {
+  test(`${id(11)} flushQueue (cidadão): falha ao apagar um item enviado não interrompe a fila`, async () => {
     const { ctx, registro } = filaC({ itens: [item('IC-VELHO', { attempts: 5 }), item('IC-NOVO')] });
     const apagar = ctx.dbDelete;
     ctx.dbDelete = async (n) => { if (n === 1) throw new Error('falha'); return apagar(n); };
     await ctx.flushQueue();
-    assert.deepEqual(registro.envios, ['IC-NOVO']);
+    assert.deepEqual(registro.envios, ['IC-VELHO', 'IC-NOVO']);
   });
 
   test(`${id(12)} flushQueue (cidadão): falha ao gravar a tentativa depois de um erro de rede não interrompe a fila`, async () => {
@@ -169,14 +169,14 @@ function registrarCasosCliente(test, servidor) {
     assert.deepEqual([...banco.keys()], [1]);
   });
 
-  test(`${id(14)} flushQueue (cidadão): reporte descartado após 5 tentativas deve avisar o cidadão`, { todo: 'Defeito DEF-03 — descarte silencioso (UC03 regra de negócio)' }, async () => {
-    const { ctx, banco, registro } = filaC({ itens: [item('IC-PERDIDO', { attempts: 5 })] });
+  test(`${id(14)} flushQueue (cidadão): reporte descartado após 5 tentativas deve avisar o cidadão`, async () => {
+    const { ctx, banco, registro } = filaC({ itens: [item('IC-PERDIDO', { attempts: 5 })], enviar: () => c.cidadao.recusa });
     await ctx.flushQueue();
     const avisouNaTela = registro.alertas.some((a) => /IC-PERDIDO/.test(a) && !/descartando item/.test(a));
     assert.ok(banco.size === 1 || avisouNaTela, 'o reporte foi apagado e só houve console.warn, que o cidadão não vê');
   });
 
-  test(`${id(15)} flushQueue (cidadão): três sincronizações ao mesmo tempo enviam o reporte uma única vez`, { todo: 'Defeito DEF-04 — falta trava contra execução simultânea' }, async () => {
+  test(`${id(15)} flushQueue (cidadão): três sincronizações ao mesmo tempo enviam o reporte uma única vez`, async () => {
     const { ctx, registro } = filaC({ itens: [item('IC-1')] });
     await Promise.all([ctx.flushQueue(), ctx.flushQueue(), ctx.flushQueue()]);
     assert.equal(registro.envios.length, 1, `o mesmo protocolo foi enviado ${registro.envios.length} vezes`);
