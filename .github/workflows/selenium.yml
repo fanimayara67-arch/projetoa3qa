@@ -63,6 +63,12 @@ jobs:
           chrome-version: stable
           install-chromedriver: true
 
+      # No Ubuntu 24.04 em diante (o runner atual é o 26.04), o AppArmor bloqueia o "sandbox" do
+      # Chrome instalado fora do sistema, e ele fecha ao abrir ("Chrome instance exited").
+      # A máquina do CI é descartável: liberamos a restrição só nela, sem mudar o teste.
+      - name: Liberar o sandbox do Chrome (AppArmor)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: Mostrar as versões usadas
         run: |
           "${{ steps.chrome.outputs.chrome-path }}" --version
