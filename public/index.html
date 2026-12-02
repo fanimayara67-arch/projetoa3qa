@@ -388,19 +388,13 @@ async function updatePendingBanner() {
   } catch(e) { console.error('updatePendingBanner', e); }
 }
 async function flushQueue() {
-  if (!navigator.onLine) return;
-  if (ENDPOINT.startsWith('__')) return;
+  if (!navigator.onLine || ENDPOINT.startsWith('__') || flushQueue.emAndamento) return;
+  flushQueue.emAndamento = true;
+  try {
   let all;
   try { all = await dbGetAll(); } catch(e) { return; }
   if (all.length === 0) return;
-  const MAX_ATTEMPTS = 5;
   for (const rec of all) {
-    // Descarta items que já falharam muitas vezes (item-zumbi)
-    if ((rec.attempts || 0) >= MAX_ATTEMPTS) {
-      console.warn('flushQueue: descartando item após', rec.attempts, 'tentativas', rec.payload && rec.payload.protocolo);
-      try { await dbDelete(rec.id); } catch(_) {}
-      continue;
-    }
     try {
       const resp = await postReport(rec.payload);
       if (resp && resp.ok) {
@@ -417,6 +411,7 @@ async function flushQueue() {
     }
   }
   updatePendingBanner();
+  } finally { flushQueue.emAndamento = false; }
 }
 
 // ==============================================================
@@ -648,7 +643,7 @@ async function submitReport() {
     try {
       const resp = await postReport(payload);
       if (resp.ok) { onSubmitSuccess(payload, 'sent'); return; }
-      throw new Error(resp.error || 'server error');
+      throw new Error((typeof resp.error === 'object' ? resp.error?.mensagem : resp.error) || 'server error');
     } catch (err) {
       console.warn('Submit online falhou, enfileirando:', err);
       try { await dbAdd(payload); onSubmitSuccess(payload, 'queued'); }
