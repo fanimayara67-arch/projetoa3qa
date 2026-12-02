@@ -1,0 +1,114 @@
+
+> ilumina-coruripe@2.0.0 test:selenium
+> node --test --test-concurrency=1 --test-reporter=spec server/tests/integracao-selenium/integracao.selenium.js
+
+▶ App do cidadão → API Node → MySQL
+  ✔ SEL-01 Reporte feito com internet é gravado no MySQL (7023.417749ms)
+  ✔ SEL-02 Reporte feito sem internet fica no aparelho e chega ao MySQL quando a internet volta (7184.168484ms)
+  ✔ SEL-03 Link com parâmetros (ex.: compartilhado no WhatsApp) abre o app sem internet (6099.435498ms)
+✔ App do cidadão → API Node → MySQL (21204.908422ms)
+▶ Painel do técnico → API Node → MySQL
+  ✔ SEL-04 Login do técnico pelo PIN abre o painel e grava a sessão no MySQL (943.337599ms)
+  ✔ SEL-05 A lista do painel mostra exatamente os chamados abertos do MySQL (154.026209ms)
+  ✔ SEL-06 Fechamento feito com internet é gravado no MySQL e fecha o chamado (2123.873724ms)
+  ✔ SEL-07 Fechamento feito sem internet fica no aparelho e é gravado uma vez quando a internet volta (2761.321595ms)
+  ✔ SEL-08 Técnico comum não consegue fazer fechamento administrativo (413.050338ms)
+  ✔ SEL-09 Logout limpa o PIN e o técnico consegue entrar de novo sem recarregar (986.0153ms)
+✔ Painel do técnico → API Node → MySQL (8484.573805ms)
+▶ Gestor e almoxarifado → API Node → MySQL
+  ✔ SEL-10 PIN errado é recusado e a tentativa fica registrada no MySQL (1497.568215ms)
+  ✔ SEL-11 Gestor fecha um chamado administrativamente e o MySQL registra o fechamento sem baixa de estoque (2044.891819ms)
+  ✔ SEL-12 Relatório de postes mostra os postes cadastrados no MySQL (469.580869ms)
+  ✔ SEL-13 Almoxarife entra com o PIN e vê o estoque do MySQL (763.496579ms)
+✔ Gestor e almoxarifado → API Node → MySQL (5903.737672ms)
+▶ Almoxarifado → API Node → MySQL (material e missões)
+  ✔ SEL-15 Almoxarife cadastra material pela tela e o item é gravado no MySQL (659.354552ms)
+  ✔ SEL-16 Saída de material para a missão debita o estoque e a missão fica ABERTA (720.83539ms)
+  ✔ SEL-17 Retorno da missão devolve o material ao estoque e mostra o consumo (560.162995ms)
+  ✔ SEL-18 Quando o saldo chega ao mínimo, o estoque mostra o alerta "BAIXO" (593.401001ms)
+✔ Almoxarifado → API Node → MySQL (material e missões) (4968.04116ms)
+▶ Técnico → API Node → MySQL (foto, tentativa, material, histórico e busca)
+  ✔ SEL-14 Foto enviada pelo cidadão aparece para o técnico (gravada no MySQL e entregue por /uploads) (455.057572ms)
+  ✔ SEL-20 Tentativa sem resolução é gravada no MySQL e o chamado continua aberto (1559.575663ms)
+  ✔ SEL-19 Fechamento com material usado debita o estoque uma única vez (2287.208068ms)
+  ✔ SEL-21 Histórico do poste mostra a ficha e os atendimentos gravados no MySQL (510.232637ms)
+  ✔ SEL-22 Busca por protocolo acha no servidor um chamado já fechado (fora da lista do painel) (533.186128ms)
+✔ Técnico → API Node → MySQL (foto, tentativa, material, histórico e busca) (7284.300764ms)
+▶ Segurança e validação
+  ✔ SEL-23 Depois de 5 PINs errados o login fica bloqueado, mesmo com o PIN certo (8259.558489ms)
+  ✔ SEL-24 O botão "Enviar reporte" só libera com localização, tipo de defeito e foto (6523.706842ms)
+✔ Segurança e validação (14784.923955ms)
+▶ Defeitos conhecidos (todo até serem corrigidos)
+  ✖ SEL-25 Reporte que falha 5 vezes continua no aparelho (não é descartado sem aviso) (6930.70433ms) # DEF-03 ainda aberto
+  ✖ SEL-26 Fechamento na fila é enviado depois que o técnico entra de novo (sessão expirada) (40363.975235ms) # DEF-09 ainda aberto
+  ✖ SEL-27 Chamado fechado sem internet não pode ser fechado de novo (4263.732923ms) # DEF-10 ainda aberto
+✔ Defeitos conhecidos (todo até serem corrigidos) (51559.080975ms)
+ℹ tests 27
+ℹ suites 7
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 3
+ℹ duration_ms 114415.012014
+
+✖ failing tests:
+
+test at server/tests/integracao-selenium/integracao.selenium.js:51:3
+✖ SEL-25 Reporte que falha 5 vezes continua no aparelho (não é descartado sem aviso) (6930.70433ms) # DEF-03 ainda aberto
+  AssertionError [ERR_ASSERTION]: depois da 6ª recusa o reporte sumiu do aparelho (fila: 1 → 1 → 1 → 1 → 0 → 0) sem chegar ao MySQL
+
+  0 !== 1
+
+      at caso.defeito (/home/claude/repo-novo/projetoa3qa/server/tests/integracao-selenium/integracao.selenium.js:894:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/integracao-selenium/integracao.selenium.js:55:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server/tests/integracao-selenium/integracao.selenium.js:51:3
+✖ SEL-26 Fechamento na fila é enviado depois que o técnico entra de novo (sessão expirada) (40363.975235ms) # DEF-09 ainda aberto
+  AssertionError [ERR_ASSERTION]: depois do novo login o MySQL tem 0 fechamento(s) do chamado
+
+  0 !== 1
+
+      at caso.defeito (/home/claude/repo-novo/projetoa3qa/server/tests/integracao-selenium/integracao.selenium.js:928:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/integracao-selenium/integracao.selenium.js:55:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server/tests/integracao-selenium/integracao.selenium.js:51:3
+✖ SEL-27 Chamado fechado sem internet não pode ser fechado de novo (4263.732923ms) # DEF-10 ainda aberto
+  AssertionError [ERR_ASSERTION]: o chamado já fechado continua na lista e pode ser fechado de novo
+
+  1 !== 0
+
+      at caso.defeito (/home/claude/repo-novo/projetoa3qa/server/tests/integracao-selenium/integracao.selenium.js:954:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/integracao-selenium/integracao.selenium.js:55:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

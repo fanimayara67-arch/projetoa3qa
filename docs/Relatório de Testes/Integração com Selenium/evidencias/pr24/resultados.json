@@ -1,0 +1,1335 @@
+{
+  "ferramenta": "Selenium WebDriver 4.51.0 (Node.js v22.23.4) + Google Chrome sem janela",
+  "executadoEm": "2026-12-01T23:56:50.085Z",
+  "ambiente": {
+    "chamadosSemeados": [
+      "IC-261127-SEL01",
+      "IC-261127-SEL02",
+      "IC-261127-SEL03",
+      "IC-261127-SEL04",
+      "IC-261127-SEL05",
+      "IC-261127-SEL06"
+    ],
+    "inicio": "2026-12-01T23:56:50.085Z",
+    "servidor": "http://localhost:44437",
+    "banco": "db_iluminacao_selenium em 127.0.0.1:3306"
+  },
+  "total": 27,
+  "aprovados": 24,
+  "reprovados": 0,
+  "defeitosConhecidos": 3,
+  "casos": [
+    {
+      "id": "SEL-01",
+      "titulo": "Reporte feito com internet é gravado no MySQL",
+      "requisito": "UC01 fluxo principal; RF01",
+      "dado": "o cidadão abriu o app com internet",
+      "quando": "preenche GPS, tipo, foto e descrição e toca em Enviar",
+      "entao": "vê \"Reporte enviado\" e o chamado aparece na tabela chamados com status aberto",
+      "defeito": null,
+      "obtido": {
+        "tela": "Reporte enviado",
+        "protocolo": "IC-261201-OHKCY",
+        "filaDoAparelho": 0,
+        "pedidoApi": {
+          "metodo": "POST",
+          "caminho": "/api/chamados",
+          "tipo": "application/json"
+        }
+      },
+      "banco": {
+        "chamado": {
+          "protocolo": "IC-261201-OHKCY",
+          "tipo": "apagado",
+          "status": "aberto"
+        }
+      },
+      "capturas": [
+        "SEL-01-formulario.png",
+        "SEL-01-depois-de-enviar.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 7051
+    },
+    {
+      "id": "SEL-02",
+      "titulo": "Reporte feito sem internet fica no aparelho e chega ao MySQL quando a internet volta",
+      "requisito": "UC01-A1; UC03 fluxo principal; RF02; CA03",
+      "dado": "o app já foi aberto uma vez e o cidadão está sem internet",
+      "quando": "faz o reporte e depois a internet volta",
+      "entao": "o reporte fica na fila do aparelho e, com internet, é gravado uma única vez no MySQL e sai da fila",
+      "defeito": null,
+      "obtido": {
+        "tela": "Salvo sem sinal",
+        "protocolo": "IC-261201-U2B6S",
+        "filaSemInternet": 1,
+        "noBancoSemInternet": 0,
+        "filaDepois": 0,
+        "tentativasNaFila": 0
+      },
+      "banco": {
+        "registrosDoProtocolo": 1
+      },
+      "capturas": [
+        "SEL-02-salvo-sem-internet.png",
+        "SEL-02-depois-da-internet-voltar.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 7157
+    },
+    {
+      "id": "SEL-03",
+      "titulo": "Link com parâmetros (ex.: compartilhado no WhatsApp) abre o app sem internet",
+      "requisito": "RNF01 (DEF-14)",
+      "dado": "o app já foi aberto uma vez",
+      "quando": "o cidadão, sem internet, abre /?utm_source=whatsapp",
+      "entao": "o formulário de reporte aparece",
+      "defeito": null,
+      "obtido": {
+        "abriuOApp": true,
+        "erroDoNavegador": null
+      },
+      "banco": {},
+      "capturas": [
+        "SEL-03-link-sem-internet.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 6088
+    },
+    {
+      "id": "SEL-04",
+      "titulo": "Login do técnico pelo PIN abre o painel e grava a sessão no MySQL",
+      "requisito": "UC04 fluxo principal; RF03",
+      "dado": "existe um técnico ativo com PIN 0123",
+      "quando": "ele digita o PIN no teclado do painel",
+      "entao": "o painel abre e uma nova sessão é gravada na tabela sessoes",
+      "defeito": null,
+      "obtido": {
+        "telaAtiva": "screen-home"
+      },
+      "banco": {
+        "sessoesAntes": 0,
+        "sessoesDepois": 1
+      },
+      "capturas": [
+        "SEL-04-painel.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 817
+    },
+    {
+      "id": "SEL-05",
+      "titulo": "A lista do painel mostra exatamente os chamados abertos do MySQL",
+      "requisito": "UC05 pré-condição; RF04",
+      "dado": "há chamados abertos na tabela chamados",
+      "quando": "o técnico está no painel",
+      "entao": "cada chamado aberto do banco aparece na lista, e nenhum outro",
+      "defeito": null,
+      "obtido": {
+        "naTela": [
+          "IC-261127-SEL01",
+          "IC-261127-SEL02",
+          "IC-261127-SEL03",
+          "IC-261127-SEL04",
+          "IC-261127-SEL05",
+          "IC-261127-SEL06",
+          "IC-261201-OHKCY",
+          "IC-261201-U2B6S"
+        ]
+      },
+      "banco": {
+        "abertos": [
+          "IC-261127-SEL01",
+          "IC-261127-SEL02",
+          "IC-261127-SEL03",
+          "IC-261127-SEL04",
+          "IC-261127-SEL05",
+          "IC-261127-SEL06",
+          "IC-261201-OHKCY",
+          "IC-261201-U2B6S"
+        ]
+      },
+      "capturas": [
+        "SEL-05-lista.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 165
+    },
+    {
+      "id": "SEL-06",
+      "titulo": "Fechamento feito com internet é gravado no MySQL e fecha o chamado",
+      "requisito": "UC05 fluxo principal; RF04; CA04",
+      "dado": "o chamado IC-261127-SEL01 está aberto",
+      "quando": "o técnico preenche o fechamento (serviço, configuração do poste, GPS e foto) e confirma",
+      "entao": "aparece a tela de sucesso, existe 1 fechamento no MySQL e o chamado deixa de estar aberto",
+      "defeito": null,
+      "obtido": {
+        "fim": "tela-sucesso",
+        "titulo": "Chamado fechado!",
+        "toast": ""
+      },
+      "banco": {
+        "fechamentos": [
+          {
+            "status": "Concluído",
+            "administrativo": 0
+          }
+        ],
+        "statusDoChamado": "fechado"
+      },
+      "capturas": [
+        "SEL-06-formulario-preenchido.png",
+        "SEL-06-resultado.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 2066
+    },
+    {
+      "id": "SEL-07",
+      "titulo": "Fechamento feito sem internet fica no aparelho e é gravado uma vez quando a internet volta",
+      "requisito": "UC05-A5; CA03; CA04",
+      "dado": "o técnico está no painel e perde a internet",
+      "quando": "fecha o IC-261127-SEL02 e depois a internet volta",
+      "entao": "o fechamento fica na fila do aparelho e, com internet, é gravado uma única vez no MySQL",
+      "defeito": null,
+      "obtido": {
+        "tela": "Salvo no aparelho",
+        "filaSemInternet": 1,
+        "noBancoSemInternet": 0,
+        "filaDepois": 0
+      },
+      "banco": {
+        "fechamentosDoChamado": 1
+      },
+      "capturas": [
+        "SEL-07-formulario-preenchido.png",
+        "SEL-07-salvo-sem-internet.png",
+        "SEL-07-depois-da-internet-voltar.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 2708
+    },
+    {
+      "id": "SEL-08",
+      "titulo": "Técnico comum não consegue fazer fechamento administrativo",
+      "requisito": "Regra de perfil: só o gestor fecha administrativamente",
+      "dado": "o técnico (perfil tecnico) está logado",
+      "quando": "abre o Ambiente Gestor e toca em fechar administrativamente",
+      "entao": "o painel recusa e nenhum fechamento administrativo é gravado",
+      "defeito": null,
+      "obtido": {
+        "aviso": "Somente o gestor pode fechar administrativamente.",
+        "modalAberto": false
+      },
+      "banco": {
+        "administrativosAntes": 0,
+        "administrativosDepois": 0
+      },
+      "capturas": [
+        "SEL-08-recusado.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 471
+    },
+    {
+      "id": "SEL-09",
+      "titulo": "Logout limpa o PIN e o técnico consegue entrar de novo sem recarregar",
+      "requisito": "UC04; correção do PR #14 (CT-29)",
+      "dado": "o técnico está logado",
+      "quando": "toca em Sair e digita o PIN de novo",
+      "entao": "a tela do PIN aparece com os pontos vazios e o novo login abre o painel e grava outra sessão",
+      "defeito": null,
+      "obtido": {
+        "pontosPreenchidosAposLogout": 0,
+        "entrouDeNovo": true
+      },
+      "banco": {
+        "sessoesAntes": 1,
+        "sessoesDepois": 2
+      },
+      "capturas": [
+        "SEL-09-pin-depois-do-logout.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 1222
+    },
+    {
+      "id": "SEL-10",
+      "titulo": "PIN errado é recusado e a tentativa fica registrada no MySQL",
+      "requisito": "UC04-A2; proteção contra força bruta",
+      "dado": "o painel está na tela do PIN",
+      "quando": "alguém digita o PIN 9999",
+      "entao": "aparece \"PIN incorreto\", o painel não abre e a tentativa é gravada em tentativas_login",
+      "defeito": null,
+      "obtido": {
+        "mensagem": "PIN incorreto.",
+        "painelAbriu": false
+      },
+      "banco": {
+        "tentativasAntes": 2,
+        "tentativasDepois": 3
+      },
+      "capturas": [
+        "SEL-10-pin-incorreto.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 1547
+    },
+    {
+      "id": "SEL-11",
+      "titulo": "Gestor fecha um chamado administrativamente e o MySQL registra o fechamento sem baixa de estoque",
+      "requisito": "Fechamento administrativo (Sprint 2); CA04",
+      "dado": "o gestor (PIN 0456) está logado e o IC-261127-SEL03 está aberto",
+      "quando": "abre o fechamento administrativo, escolhe o chamado, informa quem avisou e a justificativa e confirma",
+      "entao": "aparece a confirmação, o MySQL tem 1 fechamento administrativo do chamado e o estoque não muda",
+      "defeito": null,
+      "obtido": {
+        "confirmacao": "Fechar o chamado IC-261127-SEL03 administrativamente?",
+        "aviso": "Chamado IC-261127-SEL03 fechado administrativamente."
+      },
+      "banco": {
+        "fechamentos": [
+          {
+            "status": "Concluído",
+            "administrativo": 1,
+            "informante": "Morador da rua (telefone)"
+          }
+        ],
+        "statusDoChamado": "fechado",
+        "saldoAntes": 50,
+        "saldoDepois": 50
+      },
+      "capturas": [
+        "SEL-11-formulario.png",
+        "SEL-11-resultado.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 1912
+    },
+    {
+      "id": "SEL-12",
+      "titulo": "Relatório de postes mostra os postes cadastrados no MySQL",
+      "requisito": "Relatórios do gestor",
+      "dado": "há 3 postes cadastrados no MySQL e o gestor está no Ambiente Gestor",
+      "quando": "toca em \"Gerar relatório\" de postes",
+      "entao": "abre o relatório com os 3 postes",
+      "defeito": null,
+      "obtido": {
+        "abriuRelatorio": true,
+        "postesNoRelatorio": [
+          "P-0101",
+          "P-0102",
+          "P-0103"
+        ],
+        "aviso": "Relatório aberto. Use \"Imprimir\" pra salvar PDF."
+      },
+      "banco": {
+        "postes": [
+          "P-0101",
+          "P-0102",
+          "P-0103"
+        ]
+      },
+      "capturas": [
+        "SEL-12-relatorio.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 454
+    },
+    {
+      "id": "SEL-13",
+      "titulo": "Almoxarife entra com o PIN e vê o estoque do MySQL",
+      "requisito": "Gestão de material (almoxarifado)",
+      "dado": "existe um almoxarife com PIN 0789 e o item \"Lâmpada LED 100W (teste)\" no estoque",
+      "quando": "abre Gestão de Material e entra com o PIN",
+      "entao": "a área do almoxarifado abre e lista o item do MySQL",
+      "defeito": null,
+      "obtido": {
+        "entrou": true,
+        "listaItem": true,
+        "aviso": "Verificando…",
+        "pedidosDoLogin": [
+          {
+            "metodo": "POST",
+            "caminho": "/api/auth/almoxarifado",
+            "tipo": "application/json"
+          }
+        ]
+      },
+      "banco": {
+        "itens": [
+          {
+            "nome": "Lâmpada LED 100W (teste)",
+            "saldo": "50.00"
+          }
+        ]
+      },
+      "capturas": [
+        "SEL-13-almoxarifado.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 773
+    },
+    {
+      "id": "SEL-15",
+      "titulo": "Almoxarife cadastra material pela tela e o item é gravado no MySQL",
+      "requisito": "Gestão de material: cadastro de item",
+      "dado": "o almoxarife está na aba Estoque",
+      "quando": "cadastra \"Reator\" com saldo 10 e mínimo 2",
+      "entao": "o item aparece na lista e na tabela itens_estoque com saldo 10 e mínimo 2",
+      "defeito": null,
+      "obtido": {
+        "naLista": true,
+        "aviso": "Item salvo."
+      },
+      "banco": {
+        "item": {
+          "nome": "Reator",
+          "unidade": "un",
+          "saldo": "10.00",
+          "minimo": "2.00"
+        }
+      },
+      "capturas": [
+        "SEL-15-item-cadastrado.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 719
+    },
+    {
+      "id": "SEL-16",
+      "titulo": "Saída de material para a missão debita o estoque e a missão fica ABERTA",
+      "requisito": "Gestão de material: saída para missão",
+      "dado": "há 10 reatores no estoque",
+      "quando": "o almoxarife registra a saída de 3 reatores para a \"Equipe A\"",
+      "entao": "a missão aparece como ABERTA, o MySQL grava a missão com o item e o saldo cai para 7",
+      "defeito": null,
+      "obtido": {
+        "aberta": true,
+        "aviso": "Saída registrada. Estoque debitado."
+      },
+      "banco": {
+        "missoes": [
+          {
+            "id": 1,
+            "data": "2026-12-01T03:00:00.000Z",
+            "equipe": "Equipe A",
+            "qtd_saida": "3.00",
+            "nome": "Reator"
+          }
+        ],
+        "saldoReator": 7
+      },
+      "capturas": [
+        "SEL-16-formulario.png",
+        "SEL-16-missao-aberta.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 762
+    },
+    {
+      "id": "SEL-17",
+      "titulo": "Retorno da missão devolve o material ao estoque e mostra o consumo",
+      "requisito": "Gestão de material: retorno de missão (DEF-17)",
+      "dado": "a missão da \"Equipe A\" levou 3 reatores",
+      "quando": "o almoxarife registra o retorno de 1 reator",
+      "entao": "a missão fica FECHADA com \"saiu 3, voltou 1 → usou 2\" e o saldo volta para 8",
+      "defeito": null,
+      "obtido": {
+        "fechada": true,
+        "consumo": "saiu 3, voltou 1 → usou 2"
+      },
+      "banco": {
+        "missaoItens": [
+          {
+            "qtd_saida": "3.00",
+            "qtd_retorno": "1.00"
+          }
+        ],
+        "saldoReator": 8
+      },
+      "capturas": [
+        "SEL-17-missao-fechada.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 591
+    },
+    {
+      "id": "SEL-18",
+      "titulo": "Quando o saldo chega ao mínimo, o estoque mostra o alerta \"BAIXO\"",
+      "requisito": "Gestão de material: alerta de estoque mínimo",
+      "dado": "há 8 reatores e o mínimo é 2",
+      "quando": "uma nova missão leva 6 reatores",
+      "entao": "o saldo no MySQL fica 2 e a lista do estoque marca o Reator com \"⚠ BAIXO\"",
+      "defeito": null,
+      "obtido": {
+        "alertaNaTela": true
+      },
+      "banco": {
+        "saldoReator": 2
+      },
+      "capturas": [
+        "SEL-18-alerta-baixo.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 602
+    },
+    {
+      "id": "SEL-14",
+      "titulo": "Foto enviada pelo cidadão aparece para o técnico (gravada no MySQL e entregue por /uploads)",
+      "requisito": "UC01 (foto do defeito); UC05; DEF-20 e DEF-21",
+      "dado": "o IC-261127-SEL04 foi aberto com foto e a API guarda fotos no MySQL",
+      "quando": "o técnico abre o chamado",
+      "entao": "a foto do cidadão carrega na tela, vinda da tabela fotos pelo endereço /uploads/fotos/...",
+      "defeito": null,
+      "obtido": {
+        "fotoCarregou": true,
+        "src": "/uploads/fotos/1796169410042-0cefe8b2.png"
+      },
+      "banco": {
+        "foto_url": "/uploads/fotos/1796169410042-0cefe8b2.png",
+        "linhaNaTabelaFotos": 1
+      },
+      "capturas": [
+        "SEL-14-foto-do-cidadao.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 420
+    },
+    {
+      "id": "SEL-20",
+      "titulo": "Tentativa sem resolução é gravada no MySQL e o chamado continua aberto",
+      "requisito": "UC05 fluxo alternativo (não foi possível executar)",
+      "dado": "o técnico está no IC-261127-SEL04 e capturou o GPS",
+      "quando": "toca em \"Não foi possível executar\", informa o motivo e registra",
+      "entao": "aparece \"Tentativa registrada\", a tabela tentativas ganha 1 linha e o chamado não é fechado (fica \"em atendimento\" e continua na lista)",
+      "defeito": null,
+      "obtido": {
+        "aviso": "Tentativa registrada. Chamado segue em aberto.",
+        "continuaNaLista": 1
+      },
+      "banco": {
+        "tentativas": [
+          {
+            "motivo": "Portão trancado, morador ausente (SEL-20)"
+          }
+        ],
+        "statusDoChamado": "em_atendimento"
+      },
+      "capturas": [
+        "SEL-20-motivo.png",
+        "SEL-20-resultado.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 1576
+    },
+    {
+      "id": "SEL-19",
+      "titulo": "Fechamento com material usado debita o estoque uma única vez",
+      "requisito": "UC05 passo \"materiais usados\"; CA04 (estoque coerente)",
+      "dado": "há 2 reatores no estoque e o IC-261127-SEL04 está aberto",
+      "quando": "o técnico fecha o chamado marcando 1 Reator em \"Materiais usados nesta OS\"",
+      "entao": "o chamado fecha, fechamento_materiais registra 1 Reator e o saldo cai de 2 para 1",
+      "defeito": null,
+      "obtido": {
+        "fim": "tela-sucesso",
+        "titulo": "Chamado fechado!",
+        "toast": ""
+      },
+      "banco": {
+        "materiais": [
+          {
+            "nome": "Reator",
+            "quantidade": "1.00"
+          }
+        ],
+        "saldoAntes": 2,
+        "saldoDepois": 1
+      },
+      "capturas": [
+        "SEL-19-formulario-preenchido.png",
+        "SEL-19-resultado.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 2167
+    },
+    {
+      "id": "SEL-21",
+      "titulo": "Histórico do poste mostra a ficha e os atendimentos gravados no MySQL",
+      "requisito": "Consulta de poste (DEF-15)",
+      "dado": "o P-0101 está cadastrado e tem chamados atendidos",
+      "quando": "o técnico toca em \"Buscar poste\" e digita p0101",
+      "entao": "a tela mostra o P-0101, a rua cadastrada e o mesmo número de atendimentos que o MySQL",
+      "defeito": null,
+      "obtido": {
+        "rua": true,
+        "atendimentosNaTela": 2
+      },
+      "banco": {
+        "atendimentosDoPoste": 2
+      },
+      "capturas": [
+        "SEL-21-historico.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 500
+    },
+    {
+      "id": "SEL-22",
+      "titulo": "Busca por protocolo acha no servidor um chamado já fechado (fora da lista do painel)",
+      "requisito": "Busca de chamado por protocolo",
+      "dado": "o IC-261127-SEL01 foi fechado e saiu da lista de abertos",
+      "quando": "o técnico busca IC-261127-SEL01",
+      "entao": "o resultado mostra o chamado com a situação vinda do MySQL",
+      "defeito": null,
+      "obtido": {
+        "estavaNaLista": 0,
+        "achou": true,
+        "resultado": "IC-261127-SEL01 apagado 📍 Rua da Praça ✓ Já fechado · Concluído"
+      },
+      "banco": {
+        "statusNoMySQL": "fechado"
+      },
+      "capturas": [
+        "SEL-22-resultado-da-busca.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 484
+    },
+    {
+      "id": "SEL-23",
+      "titulo": "Depois de 5 PINs errados o login fica bloqueado, mesmo com o PIN certo",
+      "requisito": "UC04-A2; proteção contra força bruta (RNF segurança)",
+      "dado": "um aparelho novo (endereço 10.0.0.23) abre o painel",
+      "quando": "digita 5 PINs errados e depois o PIN certo do técnico",
+      "entao": "o painel não abre, a tela avisa e o MySQL tem as 5 falhas desse endereço",
+      "defeito": null,
+      "obtido": {
+        "mensagem": "Muitas tentativas incorretas de PIN. Aguarde 15 minutos.",
+        "painelAbriu": false
+      },
+      "banco": {
+        "falhasDoEndereco": 5
+      },
+      "capturas": [
+        "SEL-23-bloqueado.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 7972
+    },
+    {
+      "id": "SEL-24",
+      "titulo": "O botão \"Enviar reporte\" só libera com localização, tipo de defeito e foto",
+      "requisito": "UC01 validação do formulário; RF01",
+      "dado": "o cidadão abriu o formulário",
+      "quando": "preenche GPS, depois o tipo e por último a foto",
+      "entao": "o botão fica desabilitado até a foto ser escolhida, e então habilita",
+      "defeito": null,
+      "obtido": {
+        "inicio": false,
+        "comGps": false,
+        "comGpsETipo": false,
+        "completo": true
+      },
+      "banco": {},
+      "capturas": [
+        "SEL-24-sem-foto.png",
+        "SEL-24-completo.png"
+      ],
+      "resultado": "Aprovado",
+      "erro": null,
+      "duracaoMs": 6795
+    },
+    {
+      "id": "SEL-25",
+      "titulo": "Reporte que falha 5 vezes continua no aparelho (não é descartado sem aviso)",
+      "requisito": "UC03; CA03 (nenhum reporte se perde)",
+      "dado": "o cidadão fez um reporte sem internet",
+      "quando": "a internet volta, mas o servidor recusa o envio 6 vezes seguidas",
+      "entao": "o reporte continua na fila do aparelho (ou o cidadão é avisado), para ser enviado quando o servidor voltar",
+      "defeito": "DEF-03",
+      "obtido": {
+        "protocolo": "IC-261201-ZVPYJ",
+        "filaDepoisDeCadaTentativa": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "banco": {
+        "noMySQL": 0
+      },
+      "capturas": [
+        "SEL-25-depois-de-6-recusas.png"
+      ],
+      "resultado": "Defeito conhecido",
+      "erro": "depois da 6ª recusa o reporte sumiu do aparelho (fila: 1 → 1 → 1 → 1 → 1 → 0) sem chegar ao MySQL",
+      "duracaoMs": 7255
+    },
+    {
+      "id": "SEL-26",
+      "titulo": "Fechamento na fila é enviado depois que o técnico entra de novo (sessão expirada)",
+      "requisito": "UC04-A3; UC05-A5",
+      "dado": "o técnico fechou o IC-261127-SEL05 sem internet e a sessão dele expirou no servidor",
+      "quando": "a internet volta, o app pede o PIN e ele entra de novo",
+      "entao": "o fechamento sai da fila e é gravado uma vez no MySQL",
+      "defeito": "DEF-09",
+      "obtido": {
+        "pediuPin": true,
+        "filaDepois": 1
+      },
+      "banco": {
+        "fechamentosDoChamado": 0
+      },
+      "capturas": [
+        "SEL-26-formulario-preenchido.png",
+        "SEL-26-depois-do-novo-login.png"
+      ],
+      "resultado": "Defeito conhecido",
+      "erro": "depois do novo login o MySQL tem 0 fechamento(s) do chamado",
+      "duracaoMs": 40687
+    },
+    {
+      "id": "SEL-27",
+      "titulo": "Chamado fechado sem internet não pode ser fechado de novo",
+      "requisito": "UC05 pré-condição (chamado aberto); CA03",
+      "dado": "o técnico fechou o IC-261127-SEL06 sem internet",
+      "quando": "volta à lista ainda sem internet",
+      "entao": "o chamado não aparece mais como aberto e a fila tem só 1 fechamento dele",
+      "defeito": "DEF-10",
+      "obtido": {
+        "primeiroFechamento": "Salvo no aparelho",
+        "aindaAparecePraFechar": 1,
+        "naFila": 1
+      },
+      "banco": {},
+      "capturas": [
+        "SEL-27-formulario-preenchido.png",
+        "SEL-27-lista-depois-de-fechar.png"
+      ],
+      "resultado": "Defeito conhecido",
+      "erro": "o chamado já fechado continua na lista e pode ser fechado de novo",
+      "duracaoMs": 4320
+    }
+  ],
+  "bancoAoFinal": {
+    "chamados": [
+      {
+        "protocolo": "IC-261127-SEL01",
+        "tipo": "apagado",
+        "status": "fechado",
+        "poste_id": "P-0101"
+      },
+      {
+        "protocolo": "IC-261127-SEL02",
+        "tipo": "piscando",
+        "status": "fechado",
+        "poste_id": "P-0102"
+      },
+      {
+        "protocolo": "IC-261127-SEL03",
+        "tipo": "queimada",
+        "status": "fechado",
+        "poste_id": "P-0103"
+      },
+      {
+        "protocolo": "IC-261127-SEL04",
+        "tipo": "apagado",
+        "status": "fechado",
+        "poste_id": "P-0101"
+      },
+      {
+        "protocolo": "IC-261127-SEL05",
+        "tipo": "apagado",
+        "status": "aberto",
+        "poste_id": "P-0102"
+      },
+      {
+        "protocolo": "IC-261127-SEL06",
+        "tipo": "piscando",
+        "status": "aberto",
+        "poste_id": "P-0103"
+      },
+      {
+        "protocolo": "IC-261201-OHKCY",
+        "tipo": "apagado",
+        "status": "aberto",
+        "poste_id": null
+      },
+      {
+        "protocolo": "IC-261201-U2B6S",
+        "tipo": "apagado",
+        "status": "aberto",
+        "poste_id": null
+      }
+    ],
+    "fechamentos": [
+      {
+        "status": "Concluído",
+        "administrativo": 0,
+        "informante": null,
+        "protocolo": "IC-261127-SEL01"
+      },
+      {
+        "status": "Concluído",
+        "administrativo": 0,
+        "informante": null,
+        "protocolo": "IC-261127-SEL02"
+      },
+      {
+        "status": "Concluído",
+        "administrativo": 1,
+        "informante": "Morador da rua (telefone)",
+        "protocolo": "IC-261127-SEL03"
+      },
+      {
+        "status": "Concluído",
+        "administrativo": 0,
+        "informante": null,
+        "protocolo": "IC-261127-SEL04"
+      }
+    ],
+    "sessoes": 5,
+    "tentativas_login": [
+      {
+        "perfil": "tecnico",
+        "sucesso": 1,
+        "ip": "127.0.0.1"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 1,
+        "ip": "127.0.0.1"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 0,
+        "ip": "127.0.0.1"
+      },
+      {
+        "perfil": "gestor",
+        "sucesso": 1,
+        "ip": "127.0.0.1"
+      },
+      {
+        "perfil": "almoxarife",
+        "sucesso": 1,
+        "ip": "127.0.0.1"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 1,
+        "ip": "10.0.0.15"
+      },
+      {
+        "perfil": "almoxarife",
+        "sucesso": 1,
+        "ip": "10.0.0.15"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 1,
+        "ip": "10.0.0.19"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 0,
+        "ip": "10.0.0.23"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 0,
+        "ip": "10.0.0.23"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 0,
+        "ip": "10.0.0.23"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 0,
+        "ip": "10.0.0.23"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 0,
+        "ip": "10.0.0.23"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 1,
+        "ip": "10.0.0.26"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 1,
+        "ip": "10.0.0.26"
+      },
+      {
+        "perfil": "tecnico",
+        "sucesso": 1,
+        "ip": "10.0.0.27"
+      }
+    ],
+    "itens_estoque": [
+      {
+        "nome": "Lâmpada LED 100W (teste)",
+        "saldo": "50.00",
+        "minimo": "5.00"
+      },
+      {
+        "nome": "Reator",
+        "saldo": "1.00",
+        "minimo": "2.00"
+      }
+    ],
+    "missoes": [
+      {
+        "id": 1,
+        "data": "2026-12-01T03:00:00.000Z",
+        "equipe": "Equipe A"
+      },
+      {
+        "id": 2,
+        "data": "2026-12-01T03:00:00.000Z",
+        "equipe": "Equipe B"
+      }
+    ],
+    "tentativas": [
+      {
+        "motivo": "Portão trancado, morador ausente (SEL-20)",
+        "protocolo": "IC-261127-SEL04"
+      }
+    ],
+    "fotos": 11
+  },
+  "pedidosApi": [
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados/IC-261127-SEL01/fechamento",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados/IC-261127-SEL02/fechamento",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados/IC-261127-SEL03/fechamento-admin",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/postes",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/almoxarifado",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/estoque",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/almoxarifado",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/estoque",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "PUT",
+      "caminho": "/api/estoque/Reator",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/estoque",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/missoes",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/missoes",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/estoque",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/missoes",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/missoes/1/retorno",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/estoque",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/missoes",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/missoes",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/estoque",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/missoes",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados/IC-261127-SEL04/tentativas",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados/IC-261127-SEL04/fechamento",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/postes/P-0101/historico",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados/IC-261127-SEL01",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/chamados/IC-261127-SEL05/fechamento",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "POST",
+      "caminho": "/api/auth/login",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    },
+    {
+      "metodo": "GET",
+      "caminho": "/api/chamados",
+      "tipo": "application/json"
+    }
+  ]
+}

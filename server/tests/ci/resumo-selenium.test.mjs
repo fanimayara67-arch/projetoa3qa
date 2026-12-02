@@ -23,3 +23,18 @@ test('RS-02 [Caixa branca] Barra vertical no título não quebra a tabela', () =
   const md = montarResumo(execucao);
   assert.match(md, /Reporte sem internet \\\| fila/);
 });
+
+test('RS-03 [Caixa preta] Caso de defeito conhecido aparece como ⚠️ e não conta como reprovado', () => {
+  const md = montarResumo({
+    ferramenta: 'Selenium', total: 3, aprovados: 2, reprovados: 0, defeitosConhecidos: 1,
+    casos: [
+      { id: 'SEL-01', titulo: 'A', resultado: 'Aprovado', duracaoMs: 1000 },
+      { id: 'SEL-02', titulo: 'B', resultado: 'Aprovado', duracaoMs: 1000 },
+      { id: 'SEL-25', titulo: 'C', resultado: 'Defeito conhecido', defeito: 'DEF-03', erro: 'o reporte sumiu', duracaoMs: 7000 }
+    ]
+  });
+  assert.match(md, /\*\*2 de 2 casos aprovados\*\*\n/);
+  assert.match(md, /⚠️ 1 caso\(s\) demonstram defeitos conhecidos/);
+  assert.match(md, /\| SEL-25 \| C \| ⚠️ Defeito conhecido \(DEF-03\): o reporte sumiu \| 7\.0 s \|/);
+  assert.doesNotMatch(md, /reprovado\(s\)/);
+});
