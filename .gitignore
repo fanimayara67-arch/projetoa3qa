@@ -15,3 +15,6 @@ uploads/
 # Clone novo: rode `npm run build` antes de servir.
 public/shared/config.js
 public/shared/infrastructure/config.js
+
+# Saída local do Selenium quando roda com EVIDENCIAS=evidencias-selenium (como no CI)
+evidencias-selenium/

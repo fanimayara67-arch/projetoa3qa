@@ -1,0 +1,2596 @@
+
+> ilumina-coruripe@2.0.0 test
+> node --test --experimental-test-coverage
+
+TAP version 13
+# Subtest: Almoxarifado: nenhuma consulta do estoque usa sintaxe do PostgreSQL
+ok 1 - Almoxarifado: nenhuma consulta do estoque usa sintaxe do PostgreSQL
+  ---
+  duration_ms: 2.296968
+  type: 'test'
+  ...
+# Subtest: Almoxarifado: salvarItem faz upsert pelo nome e devolve a linha salva
+ok 2 - Almoxarifado: salvarItem faz upsert pelo nome e devolve a linha salva
+  ---
+  duration_ms: 1.227643
+  type: 'test'
+  ...
+# Subtest: Almoxarifado: removerItem devolve null quando o item não existe e não executa DELETE
+ok 3 - Almoxarifado: removerItem devolve null quando o item não existe e não executa DELETE
+  ---
+  duration_ms: 1.739165
+  type: 'test'
+  ...
+# Subtest: Almoxarifado: baixa trava o item (FOR UPDATE) antes de debitar
+ok 4 - Almoxarifado: baixa trava o item (FOR UPDATE) antes de debitar
+  ---
+  duration_ms: 0.29552
+  type: 'test'
+  ...
+# Subtest: Almoxarifado: saldo insuficiente gera Conflito sem debitar nada
+ok 5 - Almoxarifado: saldo insuficiente gera Conflito sem debitar nada
+  ---
+  duration_ms: 0.759807
+  type: 'test'
+  ...
+# Subtest: Almoxarifado: material inexistente gera NaoEncontrado
+ok 6 - Almoxarifado: material inexistente gera NaoEncontrado
+  ---
+  duration_ms: 0.1963
+  type: 'test'
+  ...
+# Subtest: Almoxarifado: missão usa o insertId e grava os itens debitados
+ok 7 - Almoxarifado: missão usa o insertId e grava os itens debitados
+  ---
+  duration_ms: 0.210124
+  type: 'test'
+  ...
+# Subtest: Almoxarifado: listarMissoes devolve itens como array, mesmo se o driver mandar texto
+ok 8 - Almoxarifado: listarMissoes devolve itens como array, mesmo se o driver mandar texto
+  ---
+  duration_ms: 0.200597
+  type: 'test'
+  ...
+# Subtest: RM-01 [caixa-preta | fluxo principal] retorno devolve ao estoque o que voltou e registra o retorno de cada item
+ok 9 - RM-01 [caixa-preta | fluxo principal] retorno devolve ao estoque o que voltou e registra o retorno de cada item
+  ---
+  duration_ms: 3.785964
+  type: 'test'
+  ...
+# Subtest: RM-02 [caixa-preta | valor limite] retorno igual à saída é aceito; um a mais é recusado sem mexer no estoque
+ok 10 - RM-02 [caixa-preta | valor limite] retorno igual à saída é aceito; um a mais é recusado sem mexer no estoque
+  ---
+  duration_ms: 0.947666
+  type: 'test'
+  ...
+# Subtest: RM-03 [caixa-preta | risco: reenvio] corrigir um retorno já registrado credita só a diferença
+ok 11 - RM-03 [caixa-preta | risco: reenvio] corrigir um retorno já registrado credita só a diferença
+  ---
+  duration_ms: 0.216395
+  type: 'test'
+  ...
+# Subtest: RM-04 [caixa-preta | fluxo de exceção] missão inexistente é 404; item que não saiu na missão é recusado
+ok 12 - RM-04 [caixa-preta | fluxo de exceção] missão inexistente é 404; item que não saiu na missão é recusado
+  ---
+  duration_ms: 0.384336
+  type: 'test'
+  ...
+# Subtest: RM-05 [caixa-preta | partição inválida] retorno sem itens ou com quantidade negativa é recusado antes da transação
+ok 13 - RM-05 [caixa-preta | partição inválida] retorno sem itens ou com quantidade negativa é recusado antes da transação
+  ---
+  duration_ms: 0.421406
+  type: 'test'
+  ...
+# Subtest: RM-06 [caixa-branca] repositório trava a missão e os itens, credita o saldo e grava o retorno em MySQL
+ok 14 - RM-06 [caixa-branca] repositório trava a missão e os itens, credita o saldo e grava o retorno em MySQL
+  ---
+  duration_ms: 1.061047
+  type: 'test'
+  ...
+# Subtest: BP-01 [caixa-preta | partição válida] normalizarIdPoste aceita P-0001, P0001 e p0001 e devolve P-0001
+ok 15 - BP-01 [caixa-preta | partição válida] normalizarIdPoste aceita P-0001, P0001 e p0001 e devolve P-0001
+  ---
+  duration_ms: 5.080639
+  type: 'test'
+  ...
+# Subtest: BP-02 [caixa-preta | partição inválida] normalizarIdPoste recusa texto que não é ID de poste
+ok 16 - BP-02 [caixa-preta | partição inválida] normalizarIdPoste recusa texto que não é ID de poste
+  ---
+  duration_ms: 1.286405
+  type: 'test'
+  ...
+# Subtest: BP-03 [caixa-preta | fluxo principal] buscarPoste abre o histórico do poste digitado
+ok 17 - BP-03 [caixa-preta | fluxo principal] buscarPoste abre o histórico do poste digitado
+  ---
+  duration_ms: 2.025823
+  type: 'test'
+  ...
+# Subtest: BP-04 [caixa-preta | fluxo alternativo] buscarPoste avisa quando o ID é inválido e não abre nada
+ok 18 - BP-04 [caixa-preta | fluxo alternativo] buscarPoste avisa quando o ID é inválido e não abre nada
+  ---
+  duration_ms: 2.157082
+  type: 'test'
+  ...
+# Subtest: BP-05 [caixa-preta | fluxo alternativo] buscarPoste cancelado não abre nada nem mostra erro
+ok 19 - BP-05 [caixa-preta | fluxo alternativo] buscarPoste cancelado não abre nada nem mostra erro
+  ---
+  duration_ms: 1.092299
+  type: 'test'
+  ...
+# Subtest: RS-01 [Caixa preta] O resumo mostra o placar e uma linha por caso, com o tempo
+ok 20 - RS-01 [Caixa preta] O resumo mostra o placar e uma linha por caso, com o tempo
+  ---
+  duration_ms: 2.774855
+  type: 'test'
+  ...
+# Subtest: RS-02 [Caixa branca] Barra vertical no título não quebra a tabela
+ok 21 - RS-02 [Caixa branca] Barra vertical no título não quebra a tabela
+  ---
+  duration_ms: 0.189588
+  type: 'test'
+  ...
+# Subtest: MySQL: configuração incompleta informa somente as chaves ausentes
+ok 22 - MySQL: configuração incompleta informa somente as chaves ausentes
+  ---
+  duration_ms: 2.237464
+  type: 'test'
+  ...
+# Subtest: MySQL: rejeita portas inválidas antes de tentar uma conexão
+ok 23 - MySQL: rejeita portas inválidas antes de tentar uma conexão
+  ---
+  duration_ms: 0.447038
+  type: 'test'
+  ...
+# Subtest: Domínio Chamado: permite fechar apenas chamados abertos ou em_atendimento
+ok 24 - Domínio Chamado: permite fechar apenas chamados abertos ou em_atendimento
+  ---
+  duration_ms: 2.258542
+  type: 'test'
+  ...
+# Subtest: Domínio Chamado: rejeita coordenada (0,0) e exige GPS válido ou poste_id do QR
+ok 25 - Domínio Chamado: rejeita coordenada (0,0) e exige GPS válido ou poste_id do QR
+  ---
+  duration_ms: 0.567736
+  type: 'test'
+  ...
+# Subtest: Domínio Poste: normaliza códigos de QR Code mantendo compatibilidade com placas físicas
+ok 26 - Domínio Poste: normaliza códigos de QR Code mantendo compatibilidade com placas físicas
+  ---
+  duration_ms: 0.451263
+  type: 'test'
+  ...
+# Subtest: Domínio ItemEstoque e Missao: valida saldo suficiente e impede retorno maior que saída
+ok 27 - Domínio ItemEstoque e Missao: valida saldo suficiente e impede retorno maior que saída
+  ---
+  duration_ms: 0.349639
+  type: 'test'
+  ...
+# Subtest: Domínio Fechamento: exige operacao_id, status e serviço na baixa em campo
+ok 28 - Domínio Fechamento: exige operacao_id, status e serviço na baixa em campo
+  ---
+  duration_ms: 0.374498
+  type: 'test'
+  ...
+# Subtest: Arquitetura: garante isolamento das camadas (Domínio sem banco/HTTP e Apresentação sem SQL)
+ok 29 - Arquitetura: garante isolamento das camadas (Domínio sem banco/HTTP e Apresentação sem SQL)
+  ---
+  duration_ms: 0.751796
+  type: 'test'
+  ...
+# Subtest: Cliente administrativo: valida antes de enviar e exige identificador estável e sessão
+ok 30 - Cliente administrativo: valida antes de enviar e exige identificador estável e sessão
+  ---
+  duration_ms: 2.845113
+  type: 'test'
+  ...
+# Subtest: Cliente administrativo: usa REST e mantém o UUID ao repetir depois de falha de rede
+ok 31 - Cliente administrativo: usa REST e mantém o UUID ao repetir depois de falha de rede
+  ---
+  duration_ms: 1.661633
+  type: 'test'
+  ...
+# Subtest: Cliente administrativo: preserva conflito e acesso negado como falha
+ok 32 - Cliente administrativo: preserva conflito e acesso negado como falha
+  ---
+  duration_ms: 0.267218
+  type: 'test'
+  ...
+# Subtest: Administrativo: exige UUID, informante, justificativa mínima e status permitido
+ok 33 - Administrativo: exige UUID, informante, justificativa mínima e status permitido
+  ---
+  duration_ms: 1.348217
+  type: 'test'
+  ...
+# Subtest: Administrativo: registra gestor, motivo e data, sem movimentar estoque nem salvar foto
+ok 34 - Administrativo: registra gestor, motivo e data, sem movimentar estoque nem salvar foto
+  ---
+  duration_ms: 2.773589
+  type: 'test'
+  ...
+# Subtest: Administrativo: dois reenvios simultâneos da mesma operação retornam o mesmo fechamento
+ok 35 - Administrativo: dois reenvios simultâneos da mesma operação retornam o mesmo fechamento
+  ---
+  duration_ms: 0.512414
+  type: 'test'
+  ...
+# Subtest: Administrativo: outro fechamento concorrente recebe conflito
+ok 36 - Administrativo: outro fechamento concorrente recebe conflito
+  ---
+  duration_ms: 0.64435
+  type: 'test'
+  ...
+# Subtest: Administrativo: não reutiliza identificador com dados ou gestor diferentes
+ok 37 - Administrativo: não reutiliza identificador com dados ou gestor diferentes
+  ---
+  duration_ms: 1.511494
+  type: 'test'
+  ...
+# Subtest: Administrativo: chamado inexistente retorna 404 e falha após inserir reverte a transação
+ok 38 - Administrativo: chamado inexistente retorna 404 e falha após inserir reverte a transação
+  ---
+  duration_ms: 0.63224
+  type: 'test'
+  ...
+# Subtest: API administrativa: parâmetro de rota malformado retorna 400 sem interromper o servidor
+ok 39 - API administrativa: parâmetro de rota malformado retorna 400 sem interromper o servidor
+  ---
+  duration_ms: 13.277297
+  type: 'test'
+  ...
+# Subtest: API administrativa: autenticação e perfil são aplicados antes da gravação
+ok 40 - API administrativa: autenticação e perfil são aplicados antes da gravação
+  ---
+  duration_ms: 80.50402
+  type: 'test'
+  ...
+# Subtest: UC03 - Caixa-branca: FechamentoController
+    # Subtest: FA-CB01: fechar repassa protocolo, técnico e corpo ao serviço e responde 201 no formato padrão
+    ok 1 - FA-CB01: fechar repassa protocolo, técnico e corpo ao serviço e responde 201 no formato padrão
+      ---
+      duration_ms: 2.278295
+      type: 'test'
+      ...
+    # Subtest: FA-CB02: fechar entrega ao next o erro do serviço e não escreve resposta
+    ok 2 - FA-CB02: fechar entrega ao next o erro do serviço e não escreve resposta
+      ---
+      duration_ms: 0.337429
+      type: 'test'
+      ...
+    # Subtest: FA-CB03: fecharAdmin repassa o gestor como gestorId e entrega o erro ao next
+    ok 3 - FA-CB03: fecharAdmin repassa o gestor como gestorId e entrega o erro ao next
+      ---
+      duration_ms: 0.45285
+      type: 'test'
+      ...
+    1..3
+ok 41 - UC03 - Caixa-branca: FechamentoController
+  ---
+  duration_ms: 4.313509
+  type: 'suite'
+  ...
+# Subtest: UC03 - Caixa-branca: FechamentoService.fecharChamado
+    # Subtest: FA-CB04: dados de fechamento nulos ou incompletos geram DadoInvalido (400) antes de abrir a transação
+    ok 1 - FA-CB04: dados de fechamento nulos ou incompletos geram DadoInvalido (400) antes de abrir a transação
+      ---
+      duration_ms: 1.84561
+      type: 'test'
+      ...
+    # Subtest: FA-CB05: reenvio da mesma operacao_id devolve o fechamento existente sem inserir nem baixar estoque
+    ok 2 - FA-CB05: reenvio da mesma operacao_id devolve o fechamento existente sem inserir nem baixar estoque
+      ---
+      duration_ms: 0.526775
+      type: 'test'
+      ...
+    # Subtest: FA-CB06: chamado inexistente gera NaoEncontrado (404) e chamado já fechado gera Conflito (409)
+    ok 3 - FA-CB06: chamado inexistente gera NaoEncontrado (404) e chamado já fechado gera Conflito (409)
+      ---
+      duration_ms: 0.486654
+      type: 'test'
+      ...
+    1..3
+ok 42 - UC03 - Caixa-branca: FechamentoService.fecharChamado
+  ---
+  duration_ms: 3.06128
+  type: 'suite'
+  ...
+# Subtest: UC03 - Caixa-branca: ApiClient (envio do fechamento pelo aparelho)
+    # Subtest: FA-CB07: com token, envia Authorization Bearer; o corpo vai em JSON e o método é respeitado
+    ok 1 - FA-CB07: com token, envia Authorization Bearer; o corpo vai em JSON e o método é respeitado
+      ---
+      duration_ms: 3.731179
+      type: 'test'
+      ...
+    # Subtest: FA-CB08: sem token não envia Authorization e sem corpo não envia body
+    ok 2 - FA-CB08: sem token não envia Authorization e sem corpo não envia body
+      ---
+      duration_ms: 0.339633
+      type: 'test'
+      ...
+    # Subtest: FA-CB09: resposta que não é JSON vira erro RESPOSTA_INVALIDA com ok=false
+    ok 3 - FA-CB09: resposta que não é JSON vira erro RESPOSTA_INVALIDA com ok=false
+      ---
+      duration_ms: 0.275055
+      type: 'test'
+      ...
+    # Subtest: FA-CB10: HTTP 200 com ok=false ou success=false no corpo não é tratado como sucesso; corpo vazio vira {}
+    ok 4 - FA-CB10: HTTP 200 com ok=false ou success=false no corpo não é tratado como sucesso; corpo vazio vira {}
+      ---
+      duration_ms: 0.417154
+      type: 'test'
+      ...
+    # Subtest: FA-CB11: usa window.ILUMINA.API_URL como base (sem barra dupla) e mantém endereço absoluto como está
+    ok 5 - FA-CB11: usa window.ILUMINA.API_URL como base (sem barra dupla) e mantém endereço absoluto como está
+      ---
+      duration_ms: 1.86795
+      type: 'test'
+      ...
+    # Subtest: FA-CB12: sem resposta dentro do timeout, a requisição é abortada
+    ok 6 - FA-CB12: sem resposta dentro do timeout, a requisição é abortada
+      ---
+      duration_ms: 20.973966
+      type: 'test'
+      ...
+    1..6
+ok 43 - UC03 - Caixa-branca: ApiClient (envio do fechamento pelo aparelho)
+  ---
+  duration_ms: 28.072309
+  type: 'suite'
+  ...
+# Subtest: FO-21 [caixa-preta | integração | RNF03 e CA05] sem sessão válida: 401; perfil sem acesso: 403
+ok 44 - FO-21 [caixa-preta | integração | RNF03 e CA05] sem sessão válida: 401; perfil sem acesso: 403
+  ---
+  duration_ms: 14.28171
+  type: 'test'
+  ...
+# Subtest: FO-22 [caixa-preta | integração] fechamento válido: 201 com o fechamento; reenvio devolve o mesmo registro
+ok 45 - FO-22 [caixa-preta | integração] fechamento válido: 201 com o fechamento; reenvio devolve o mesmo registro
+  ---
+  duration_ms: 4.60159
+  type: 'test'
+  ...
+# Subtest: FO-23 [caixa-preta | integração | passo 6] sem foto, sem GPS ou com status fora do UC05: 400 e nada gravado
+ok 46 - FO-23 [caixa-preta | integração | passo 6] sem foto, sem GPS ou com status fora do UC05: 400 e nada gravado
+  ---
+  duration_ms: 0.991709
+  type: 'test'
+  ...
+# Subtest: FO-24 [suposição de erro | integração] data no formato da tela antiga gera 400, não erro interno (500)
+ok 47 - FO-24 [suposição de erro | integração] data no formato da tela antiga gera 400, não erro interno (500)
+  ---
+  duration_ms: 0.519528
+  type: 'test'
+  ...
+# Subtest: FO-25 [caixa-branca | DEF-02] com a API Node, o fechamento vai para POST /api/chamados/:protocolo/fechamento em JSON com o token no cabeçalho
+ok 48 - FO-25 [caixa-branca | DEF-02] com a API Node, o fechamento vai para POST /api/chamados/:protocolo/fechamento em JSON com o token no cabeçalho
+  ---
+  duration_ms: 6.222127
+  type: 'test'
+  ...
+# Subtest: FO-26 [caixa-branca | DEF-02] o corpo segue o contrato da API: operacao_id, materiais {nome, quantidade}, data ISO, poste e precisão
+ok 49 - FO-26 [caixa-branca | DEF-02] o corpo segue o contrato da API: operacao_id, materiais {nome, quantidade}, data ISO, poste e precisão
+  ---
+  duration_ms: 2.928586
+  type: 'test'
+  ...
+# Subtest: FO-27 [suposição de erro | DEF-02] fechamento antigo da fila, sem operacao_id nem data ISO, ainda é enviado
+ok 50 - FO-27 [suposição de erro | DEF-02] fechamento antigo da fila, sem operacao_id nem data ISO, ainda é enviado
+  ---
+  duration_ms: 3.916681
+  type: 'test'
+  ...
+# Subtest: FO-28 [caixa-branca | DEF-02] as respostas da API viram as respostas que a tela já sabe tratar
+ok 51 - FO-28 [caixa-branca | DEF-02] as respostas da API viram as respostas que a tela já sabe tratar
+  ---
+  duration_ms: 6.458567
+  type: 'test'
+  ...
+# Subtest: FO-29 [caixa-preta | regressão] com o Apps Script o envio continua igual (text/plain, corpo inalterado)
+ok 52 - FO-29 [caixa-preta | regressão] com o Apps Script o envio continua igual (text/plain, corpo inalterado)
+  ---
+  duration_ms: 1.544953
+  type: 'test'
+  ...
+# Subtest: FO-30 [baseada em risco | DEF-07 | A5] um fechamento recusado não trava os seguintes e continua na fila
+ok 53 - FO-30 [baseada em risco | DEF-07 | A5] um fechamento recusado não trava os seguintes e continua na fila
+  ---
+  duration_ms: 2.756523
+  type: 'test'
+  ...
+# Subtest: FO-31 [baseada em risco | DEF-08 | A5] chamado já fechado (resposta "ja_fechado") sai da fila e não trava os outros
+ok 54 - FO-31 [baseada em risco | DEF-08 | A5] chamado já fechado (resposta "ja_fechado") sai da fila e não trava os outros
+  ---
+  duration_ms: 1.307395
+  type: 'test'
+  ...
+# Subtest: FO-32 [caixa-branca | cobertura de ramos] sessão expirada e falta de rede interrompem a fila sem apagar nada
+ok 55 - FO-32 [caixa-branca | cobertura de ramos] sessão expirada e falta de rede interrompem a fila sem apagar nada
+  ---
+  duration_ms: 2.382445
+  type: 'test'
+  ...
+# Subtest: FO-01 [caixa-preta | partição válida] fechamento completo do passo 6 é aceito
+ok 56 - FO-01 [caixa-preta | partição válida] fechamento completo do passo 6 é aceito
+  ---
+  duration_ms: 3.470621
+  type: 'test'
+  ...
+# Subtest: FO-02 [caixa-preta | partição inválida] sem operacao_id, status ou serviço o fechamento é recusado
+ok 57 - FO-02 [caixa-preta | partição inválida] sem operacao_id, status ou serviço o fechamento é recusado
+  ---
+  duration_ms: 0.437273
+  type: 'test'
+  ...
+# Subtest: FO-03 [caixa-preta | partição inválida | passo 6] sem foto do reparo o fechamento é recusado
+ok 58 - FO-03 [caixa-preta | partição inválida | passo 6] sem foto do reparo o fechamento é recusado
+  ---
+  duration_ms: 0.17457
+  type: 'test'
+  ...
+# Subtest: FO-04 [caixa-preta | tabela de decisão | passo 3] só os quatro status do UC05 são aceitos
+ok 59 - FO-04 [caixa-preta | tabela de decisão | passo 3] só os quatro status do UC05 são aceitos
+  ---
+  duration_ms: 0.237489
+  type: 'test'
+  ...
+# Subtest: FO-05 [caixa-preta | partição inválida | passo 6 e A4] sem GPS válido o fechamento é recusado
+ok 60 - FO-05 [caixa-preta | partição inválida | passo 6 e A4] sem GPS válido o fechamento é recusado
+  ---
+  duration_ms: 0.223472
+  type: 'test'
+  ...
+# Subtest: FO-06 [caixa-preta | valor-limite | A4] região: bordas aceitas, um passo fora recusado
+ok 61 - FO-06 [caixa-preta | valor-limite | A4] região: bordas aceitas, um passo fora recusado
+  ---
+  duration_ms: 0.16237
+  type: 'test'
+  ...
+# Subtest: FO-07 [caixa-preta | valor-limite | passo 6 e A4] precisão do GPS até 100 m
+ok 62 - FO-07 [caixa-preta | valor-limite | passo 6 e A4] precisão do GPS até 100 m
+  ---
+  duration_ms: 0.179636
+  type: 'test'
+  ...
+# Subtest: FO-08 [caixa-preta | tabela de decisão | passo 4 e CA04] materiais da OS
+ok 63 - FO-08 [caixa-preta | tabela de decisão | passo 4 e CA04] materiais da OS
+  ---
+  duration_ms: 0.158906
+  type: 'test'
+  ...
+# Subtest: FO-09 [suposição de erro] item nulo na lista de materiais é recusado, sem erro interno
+ok 64 - FO-09 [suposição de erro] item nulo na lista de materiais é recusado, sem erro interno
+  ---
+  duration_ms: 0.216017
+  type: 'test'
+  ...
+# Subtest: FO-10 [suposição de erro | valor-limite] data do fechamento: ISO aceita; formato brasileiro e texto recusados
+ok 65 - FO-10 [suposição de erro | valor-limite] data do fechamento: ISO aceita; formato brasileiro e texto recusados
+  ---
+  duration_ms: 0.16551
+  type: 'test'
+  ...
+# Subtest: FO-11 [caixa-preta | valor-limite] referência do local: 255 caracteres aceitos, 256 recusados
+ok 66 - FO-11 [caixa-preta | valor-limite] referência do local: 255 caracteres aceitos, 256 recusados
+  ---
+  duration_ms: 0.122705
+  type: 'test'
+  ...
+# Subtest: FO-12 [caixa-preta | partição válida | passo 7] grava o fechamento, fecha o chamado, baixa o estoque e atualiza o poste
+ok 67 - FO-12 [caixa-preta | partição válida | passo 7] grava o fechamento, fecha o chamado, baixa o estoque e atualiza o poste
+  ---
+  duration_ms: 6.083134
+  type: 'test'
+  ...
+# Subtest: FO-13 [baseada em risco | CA04 "uma única vez"] reenvio da mesma operação devolve o mesmo fechamento sem baixar o estoque de novo
+ok 68 - FO-13 [baseada em risco | CA04 "uma única vez"] reenvio da mesma operação devolve o mesmo fechamento sem baixar o estoque de novo
+  ---
+  duration_ms: 0.904227
+  type: 'test'
+  ...
+# Subtest: FO-14 [baseada em risco | concorrência] chamado já fechado gera 409; chamado inexistente gera 404
+ok 69 - FO-14 [baseada em risco | concorrência] chamado já fechado gera 409; chamado inexistente gera 404
+  ---
+  duration_ms: 1.132589
+  type: 'test'
+  ...
+# Subtest: FO-15 [baseada em risco | idempotência] operacao_id já usada em outro chamado não fecha este nem finge sucesso
+ok 70 - FO-15 [baseada em risco | idempotência] operacao_id já usada em outro chamado não fecha este nem finge sucesso
+  ---
+  duration_ms: 0.676767
+  type: 'test'
+  ...
+# Subtest: FO-16 [baseada em risco | CA04] material repetido na lista: o estoque e a OS registram a mesma quantidade
+ok 71 - FO-16 [baseada em risco | CA04] material repetido na lista: o estoque e a OS registram a mesma quantidade
+  ---
+  duration_ms: 1.882165
+  type: 'test'
+  ...
+# Subtest: FO-17 [baseada em risco | atomicidade] saldo insuficiente: 409 e nada fica gravado
+ok 72 - FO-17 [baseada em risco | atomicidade] saldo insuficiente: 409 e nada fica gravado
+  ---
+  duration_ms: 0.520484
+  type: 'test'
+  ...
+# Subtest: FO-18 [baseada em risco | atomicidade] material que não existe no almoxarifado: 404 e nada fica gravado
+ok 73 - FO-18 [baseada em risco | atomicidade] material que não existe no almoxarifado: 404 e nada fica gravado
+  ---
+  duration_ms: 0.387909
+  type: 'test'
+  ...
+# Subtest: FO-19 [caixa-branca | cobertura de ramos] poste: o informado pelo técnico, o do chamado ou nenhum
+ok 74 - FO-19 [caixa-branca | cobertura de ramos] poste: o informado pelo técnico, o do chamado ou nenhum
+  ---
+  duration_ms: 1.091919
+  type: 'test'
+  ...
+# Subtest: FO-20 [caixa-branca | cobertura de ramos] dados inválidos não abrem transação nem gravam a foto
+ok 75 - FO-20 [caixa-branca | cobertura de ramos] dados inválidos não abrem transação nem gravam a foto
+  ---
+  duration_ms: 0.31356
+  type: 'test'
+  ...
+# Subtest: FO-33 [caixa-branca | cobertura de ramos] campos alternativos e opcionais: latitude/longitude, sem config, sem materiais e sem data
+ok 76 - FO-33 [caixa-branca | cobertura de ramos] campos alternativos e opcionais: latitude/longitude, sem config, sem materiais e sem data
+  ---
+  duration_ms: 0.481291
+  type: 'test'
+  ...
+# Subtest: FT-01 [caixa-preta | fluxo principal] foto salva em disco é lida de volta com os mesmos bytes e o tipo certo
+ok 77 - FT-01 [caixa-preta | fluxo principal] foto salva em disco é lida de volta com os mesmos bytes e o tipo certo
+  ---
+  duration_ms: 12.986326
+  type: 'test'
+  ...
+# Subtest: FT-02 [caixa-preta | risco: segurança] nome com caminho ou extensão estranha é recusado sem ler o disco
+ok 78 - FT-02 [caixa-preta | risco: segurança] nome com caminho ou extensão estranha é recusado sem ler o disco
+  ---
+  duration_ms: 0.520202
+  type: 'test'
+  ...
+# Subtest: FT-03 [caixa-preta | fluxo alternativo] foto que não existe devolve nulo
+ok 79 - FT-03 [caixa-preta | fluxo alternativo] foto que não existe devolve nulo
+  ---
+  duration_ms: 1.568795
+  type: 'test'
+  ...
+# Subtest: FT-04 [caixa-preta | fluxo principal] no modo MySQL a foto vai para a tabela fotos, não para o disco
+ok 80 - FT-04 [caixa-preta | fluxo principal] no modo MySQL a foto vai para a tabela fotos, não para o disco
+  ---
+  duration_ms: 1.481196
+  type: 'test'
+  ...
+# Subtest: FT-05 [caixa-branca] o modo vem de STORAGE_DRIVER; sem a variável, grava em disco
+ok 81 - FT-05 [caixa-branca] o modo vem de STORAGE_DRIVER; sem a variável, grava em disco
+  ---
+  duration_ms: 1.556824
+  type: 'test'
+  ...
+# Subtest: FT-06 [caixa-branca] a migração 002 cria a tabela fotos no MySQL
+ok 82 - FT-06 [caixa-branca] a migração 002 cria a tabela fotos no MySQL
+  ---
+  duration_ms: 0.395961
+  type: 'test'
+  ...
+# Subtest: FT-07 [integração | fluxo principal] GET /uploads/fotos/:arquivo entrega a foto, sem login, com cache longo
+ok 83 - FT-07 [integração | fluxo principal] GET /uploads/fotos/:arquivo entrega a foto, sem login, com cache longo
+  ---
+  duration_ms: 88.044398
+  type: 'test'
+  ...
+# Subtest: FT-08 [integração | fluxo alternativo e segurança] foto inexistente e caminho com ../ respondem 404 sem vazar arquivo
+ok 84 - FT-08 [integração | fluxo alternativo e segurança] foto inexistente e caminho com ../ respondem 404 sem vazar arquivo
+  ---
+  duration_ms: 13.403583
+  type: 'test'
+  ...
+# Subtest: FT-09 [caixa-branca] Vercel e Netlify repassam /uploads/* para a API, como fazem com /api/*
+ok 85 - FT-09 [caixa-branca] Vercel e Netlify repassam /uploads/* para a API, como fazem com /api/*
+  ---
+  duration_ms: 0.720811
+  type: 'test'
+  ...
+# ◇ injected env (9) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+# Subtest: Suíte de Integração Ponta a Ponta (HTTP + Serviços + MySQL Real)
+    # Subtest: INT-01 [Auth | MySQL] Login HTTP de técnico e gestor gera tokens Bearer válidos na tabela sessoes
+    ok 1 - INT-01 [Auth | MySQL] Login HTTP de técnico e gestor gera tokens Bearer válidos na tabela sessoes
+      ---
+      duration_ms: 292.643667
+      type: 'test'
+      ...
+    # Subtest: INT-02 [Auth | RBAC] Login do almoxarifado aceita almoxarife e bloqueia técnico comum
+    ok 2 - INT-02 [Auth | RBAC] Login do almoxarifado aceita almoxarife e bloqueia técnico comum
+      ---
+      duration_ms: 187.461121
+      type: 'test'
+      ...
+    # Subtest: INT-03 [Segurança | RBAC] Rotas protegidas exigem sessão (401) e respeitam hierarquia de perfil (403)
+    ok 3 - INT-03 [Segurança | RBAC] Rotas protegidas exigem sessão (401) e respeitam hierarquia de perfil (403)
+      ---
+      duration_ms: 23.183917
+      type: 'test'
+      ...
+    # Subtest: INT-04 [Chamados | Cidadão -> MySQL] Abertura pública cria chamado e aparece na listagem e busca por protocolo
+    ok 4 - INT-04 [Chamados | Cidadão -> MySQL] Abertura pública cria chamado e aparece na listagem e busca por protocolo
+      ---
+      duration_ms: 22.489525
+      type: 'test'
+      ...
+    # Subtest: INT-05 [Chamados | Idempotência] Reenvio do mesmo UUID pelo cidadão retorna o chamado existente sem duplicar
+    ok 5 - INT-05 [Chamados | Idempotência] Reenvio do mesmo UUID pelo cidadão retorna o chamado existente sem duplicar
+      ---
+      duration_ms: 6.64282
+      type: 'test'
+      ...
+    # Subtest: INT-06 [Postes | QR Code Público] Consulta pública da situação do poste detecta chamado aberto vinculado
+    ok 6 - INT-06 [Postes | QR Code Público] Consulta pública da situação do poste detecta chamado aberto vinculado
+      ---
+      duration_ms: 6.943362
+      type: 'test'
+      ...
+    # Subtest: INT-07 [Tentativas | Campo -> Relatório] Técnico registra tentativa frustrada e rota de relatório lista o evento
+    ok 7 - INT-07 [Tentativas | Campo -> Relatório] Técnico registra tentativa frustrada e rota de relatório lista o evento
+      ---
+      duration_ms: 12.516953
+      type: 'test'
+      ...
+    # Subtest: INT-08 [Almoxarifado | CRUD] Almoxarife cadastra, consulta e remove material no estoque real
+    ok 8 - INT-08 [Almoxarifado | CRUD] Almoxarife cadastra, consulta e remove material no estoque real
+      ---
+      duration_ms: 20.99924
+      type: 'test'
+      ...
+    # Subtest: INT-09 [Fechamento Campo | Transação ACID] Encerra chamado, debita estoque e atualiza ficha técnica do poste
+    ok 9 - INT-09 [Fechamento Campo | Transação ACID] Encerra chamado, debita estoque e atualiza ficha técnica do poste
+      ---
+      duration_ms: 15.440332
+      type: 'test'
+      ...
+    # Subtest: INT-10 [Fechamento Campo | Idempotência e Conflito] Reenvio não duplica baixa; nova operação no mesmo chamado retorna 409
+    ok 10 - INT-10 [Fechamento Campo | Idempotência e Conflito] Reenvio não duplica baixa; nova operação no mesmo chamado retorna 409
+      ---
+      duration_ms: 10.570193
+      type: 'test'
+      ...
+    # Subtest: INT-11 [Atomicidade | Rollback] Saldo insuficiente no fechamento retorna 409 e reverte totalmente a transação
+    ok 11 - INT-11 [Atomicidade | Rollback] Saldo insuficiente no fechamento retorna 409 e reverte totalmente a transação
+      ---
+      duration_ms: 17.955203
+      type: 'test'
+      ...
+    # Subtest: INT-12 [Relatórios e Postes] Listagem de fechados, lista de postes e histórico do poste refletem o ciclo completo
+    ok 12 - INT-12 [Relatórios e Postes] Listagem de fechados, lista de postes e histórico do poste refletem o ciclo completo
+      ---
+      duration_ms: 12.136238
+      type: 'test'
+      ...
+    # Subtest: INT-13 [Almoxarifado | Miss?es] Sa?da de miss?o debita estoque, ativa alerta de m?nimo e lista itens agregados
+    not ok 13 - INT-13 [Almoxarifado | Miss?es] Sa?da de miss?o debita estoque, ativa alerta de m?nimo e lista itens agregados # TODO Defeito DEF-13 - EstoqueRepository usa coluna data em vez de data_missao na tabela missoes
+      ---
+      duration_ms: 5.625175
+      type: 'test'
+      location: '/home/claude/repo-novo/projetoa3qa/server/tests/integracao-sistema.test.js:644:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+
+        503 !== 201
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 503
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/integracao-sistema.test.js:655:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: INT-14 [Fechamento Administrativo] Gestor encerra chamado administrativamente sem movimentar estoque
+    ok 14 - INT-14 [Fechamento Administrativo] Gestor encerra chamado administrativamente sem movimentar estoque
+      ---
+      duration_ms: 13.509684
+      type: 'test'
+      ...
+    # Subtest: INT-15 [Apresentação | Robustez HTTP] Rota inexistente (404) e JSON inválido (400) respondem de forma controlada
+    ok 15 - INT-15 [Apresentação | Robustez HTTP] Rota inexistente (404) e JSON inválido (400) respondem de forma controlada
+      ---
+      duration_ms: 3.438116
+      type: 'test'
+      ...
+    1..15
+ok 86 - Suíte de Integração Ponta a Ponta (HTTP + Serviços + MySQL Real)
+  ---
+  duration_ms: 840.201132
+  type: 'suite'
+  ...
+# Subtest: CT-29 [Caixa Branca] Logout do técnico limpa PIN e indicadores visuais
+ok 87 - CT-29 [Caixa Branca] Logout do técnico limpa PIN e indicadores visuais
+  ---
+  duration_ms: 6.12835
+  type: 'test'
+  ...
+# Subtest: Migrações num MySQL vazio
+    # Subtest: MG-01 [Caixa preta | deploy] A 001 e a 002 rodam num banco vazio e criam as 12 tabelas
+    ok 1 - MG-01 [Caixa preta | deploy] A 001 e a 002 rodam num banco vazio e criam as 12 tabelas
+      ---
+      duration_ms: 114.423222
+      type: 'test'
+      ...
+    # Subtest: MG-02 [Caixa branca | risco] Rodar as migrações de novo não dá erro nem apaga dados
+    ok 2 - MG-02 [Caixa branca | risco] Rodar as migrações de novo não dá erro nem apaga dados
+      ---
+      duration_ms: 22.995749
+      type: 'test'
+      ...
+    # Subtest: MG-03 [Caixa branca] chamados.id guarda o UUID gerado no celular (36 caracteres)
+    ok 3 - MG-03 [Caixa branca] chamados.id guarda o UUID gerado no celular (36 caracteres)
+      ---
+      duration_ms: 2.242595
+      type: 'test'
+      ...
+    # Subtest: MG-04 [Caixa branca] Os índices de busca existem (status e poste do chamado, sessões, tentativas)
+    ok 4 - MG-04 [Caixa branca] Os índices de busca existem (status e poste do chamado, sessões, tentativas)
+      ---
+      duration_ms: 6.01407
+      type: 'test'
+      ...
+    1..4
+ok 88 - Migrações num MySQL vazio
+  ---
+  duration_ms: 209.612931
+  type: 'suite'
+  ...
+# Subtest: Persistência MySQL: fechamento vincula os valores e devolve a linha inserida
+ok 89 - Persistência MySQL: fechamento vincula os valores e devolve a linha inserida
+  ---
+  duration_ms: 2.412189
+  type: 'test'
+  ...
+# Subtest: Persistência MySQL: colisão de protocolo não é confundida com reenvio do mesmo chamado
+ok 90 - Persistência MySQL: colisão de protocolo não é confundida com reenvio do mesmo chamado
+  ---
+  duration_ms: 0.89258
+  type: 'test'
+  ...
+# Subtest: Persistência MySQL: estatísticas numéricas e vínculo de poste mantêm o contrato
+ok 91 - Persistência MySQL: estatísticas numéricas e vínculo de poste mantêm o contrato
+  ---
+  duration_ms: 0.323522
+  type: 'test'
+  ...
+# Subtest: Persistência MySQL: login e sessão usam parâmetros, inclusive listas de perfis
+ok 92 - Persistência MySQL: login e sessão usam parâmetros, inclusive listas de perfis
+  ---
+  duration_ms: 0.76889
+  type: 'test'
+  ...
+# Subtest: ApiClient: o corpo não pode transformar HTTP 403 em sucesso nem alterar seu status
+ok 93 - ApiClient: o corpo não pode transformar HTTP 403 em sucesso nem alterar seu status
+  ---
+  duration_ms: 3.219207
+  type: 'test'
+  ...
+# Subtest: Apresentação: chamados da API mantêm os campos usados pela tela e seus filtros
+ok 94 - Apresentação: chamados da API mantêm os campos usados pela tela e seus filtros
+  ---
+  duration_ms: 33.246068
+  type: 'test'
+  ...
+# Subtest: PL-01 [caixa-branca] listarTodos conta os chamados do poste e traz a data do último, com e sem filtro de bairro
+ok 95 - PL-01 [caixa-branca] listarTodos conta os chamados do poste e traz a data do último, com e sem filtro de bairro
+  ---
+  duration_ms: 1.578299
+  type: 'test'
+  ...
+# Subtest: Postes: nenhuma consulta usa sintaxe do PostgreSQL
+ok 96 - Postes: nenhuma consulta usa sintaxe do PostgreSQL
+  ---
+  duration_ms: 1.751766
+  type: 'test'
+  ...
+# Subtest: Postes: garantirExistencia não sobrescreve poste existente e devolve a linha
+ok 97 - Postes: garantirExistencia não sobrescreve poste existente e devolve a linha
+  ---
+  duration_ms: 0.304065
+  type: 'test'
+  ...
+# Subtest: Postes: atualizarConfiguracao preserva campos não informados (COALESCE) e devolve a linha
+ok 98 - Postes: atualizarConfiguracao preserva campos não informados (COALESCE) e devolve a linha
+  ---
+  duration_ms: 0.305564
+  type: 'test'
+  ...
+# Subtest: Postes: atualizarConfiguracao sem poste não executa nada
+ok 99 - Postes: atualizarConfiguracao sem poste não executa nada
+  ---
+  duration_ms: 0.159871
+  type: 'test'
+  ...
+# Subtest: Postes: filtro por bairro usa LIKE com curingas
+ok 100 - Postes: filtro por bairro usa LIKE com curingas
+  ---
+  duration_ms: 1.052239
+  type: 'test'
+  ...
+# Subtest: Relatório: escopo "fechados" junta fechamento e técnico, só de chamados fechados
+ok 101 - Relatório: escopo "fechados" junta fechamento e técnico, só de chamados fechados
+  ---
+  duration_ms: 1.389227
+  type: 'test'
+  ...
+# Subtest: Relatório: a view inclui o fechamento só quando a consulta trouxe esses campos
+ok 102 - Relatório: a view inclui o fechamento só quando a consulta trouxe esses campos
+  ---
+  duration_ms: 2.874147
+  type: 'test'
+  ...
+# Subtest: Relatório: carregarFechados devolve registros no formato da tela, com data em pt-BR
+ok 103 - Relatório: carregarFechados devolve registros no formato da tela, com data em pt-BR
+  ---
+  duration_ms: 15.091836
+  type: 'test'
+  ...
+# Subtest: Relatório: carregarFechados propaga o status HTTP quando a API recusa (sessão expirada)
+ok 104 - Relatório: carregarFechados propaga o status HTTP quando a API recusa (sessão expirada)
+  ---
+  duration_ms: 0.775572
+  type: 'test'
+  ...
+# Subtest: Relatório: rotuloTipo traduz códigos conhecidos e preserva textos livres
+ok 105 - Relatório: rotuloTipo traduz códigos conhecidos e preserva textos livres
+  ---
+  duration_ms: 0.141012
+  type: 'test'
+  ...
+# Subtest: Tentativas: inserir usa SQL do MySQL (placeholders ?) e devolve a linha salva
+ok 106 - Tentativas: inserir usa SQL do MySQL (placeholders ?) e devolve a linha salva
+  ---
+  duration_ms: 2.252116
+  type: 'test'
+  ...
+# Subtest: Tentativas: reenvio com a mesma operacao_id devolve o registro existente sem erro
+ok 107 - Tentativas: reenvio com a mesma operacao_id devolve o registro existente sem erro
+  ---
+  duration_ms: 1.413888
+  type: 'test'
+  ...
+# Subtest: Tentativas: outros erros do banco não são engolidos
+ok 108 - Tentativas: outros erros do banco não são engolidos
+  ---
+  duration_ms: 0.667181
+  type: 'test'
+  ...
+# Subtest: Tentativas: listagem do relatório junta chamado e técnico
+ok 109 - Tentativas: listagem do relatório junta chamado e técnico
+  ---
+  duration_ms: 0.206058
+  type: 'test'
+  ...
+# Subtest: Tentativas: a view expõe só os campos usados pelo relatório
+ok 110 - Tentativas: a view expõe só os campos usados pelo relatório
+  ---
+  duration_ms: 0.307632
+  type: 'test'
+  ...
+# Subtest: Tentativas: carregarTentativas converte para o formato da tela
+ok 111 - Tentativas: carregarTentativas converte para o formato da tela
+  ---
+  duration_ms: 15.430391
+  type: 'test'
+  ...
+# Subtest: Tentativas: rotuloStatusChamado traduz os status do banco
+ok 112 - Tentativas: rotuloStatusChamado traduz os status do banco
+  ---
+  duration_ms: 0.310007
+  type: 'test'
+  ...
+# Subtest: RP-11 [caixa-preta | integração] POST /api/chamados: 201 para reporte válido e 400 para inválido
+ok 113 - RP-11 [caixa-preta | integração] POST /api/chamados: 201 para reporte válido e 400 para inválido
+  ---
+  duration_ms: 22.198635
+  type: 'test'
+  ...
+# Subtest: RP-02 (cliente) [caixa-preta | tabela de decisão] envio só é liberado com GPS, tipo e foto (passo 6, A4, A5)
+ok 114 - RP-02 (cliente) [caixa-preta | tabela de decisão] envio só é liberado com GPS, tipo e foto (passo 6, A4, A5)
+  ---
+  duration_ms: 8.626109
+  type: 'test'
+  ...
+# Subtest: RP-12 [caixa-preta | partição válida] protocolo no formato IC-AAMMDD-XXXXX com a data do aparelho
+ok 115 - RP-12 [caixa-preta | partição válida] protocolo no formato IC-AAMMDD-XXXXX com a data do aparelho
+  ---
+  duration_ms: 2.671444
+  type: 'test'
+  ...
+# Subtest: RP-13 [baseada em risco | perda de reporte] grava na fila antes de enviar; sem rede fica pendente (A1)
+ok 116 - RP-13 [baseada em risco | perda de reporte] grava na fila antes de enviar; sem rede fica pendente (A1)
+  ---
+  duration_ms: 2.482449
+  type: 'test'
+  ...
+# Subtest: RP-16 [caixa-preta | valor-limite] classificação da precisão do GPS: 10 m e 25 m (passo 2)
+ok 117 - RP-16 [caixa-preta | valor-limite] classificação da precisão do GPS: 10 m e 25 m (passo 2)
+  ---
+  duration_ms: 0.856044
+  type: 'test'
+  ...
+# Subtest: RP-16 [suposição de erro] precisão desconhecida ou negativa não é exibida como "Excelente" (passo 2, A3)
+ok 118 - RP-16 [suposição de erro] precisão desconhecida ou negativa não é exibida como "Excelente" (passo 2, A3)
+  ---
+  duration_ms: 0.239172
+  type: 'test'
+  ...
+# Subtest: RP-01 [caixa-preta | partição válida] reporte completo é aceito
+ok 119 - RP-01 [caixa-preta | partição válida] reporte completo é aceito
+  ---
+  duration_ms: 3.085036
+  type: 'test'
+  ...
+# Subtest: RP-04 [caixa-preta | partição válida] os seis tipos do UC01 são aceitos
+ok 120 - RP-04 [caixa-preta | partição válida] os seis tipos do UC01 são aceitos
+  ---
+  duration_ms: 0.373633
+  type: 'test'
+  ...
+# Subtest: RP-05 [caixa-preta | valor-limite] limites de latitude e longitude e o ponto (0,0)
+ok 121 - RP-05 [caixa-preta | valor-limite] limites de latitude e longitude e o ponto (0,0)
+  ---
+  duration_ms: 0.304024
+  type: 'test'
+  ...
+# Subtest: RP-08 [caixa-preta | partição válida] nome, telefone, endereço e descrição são opcionais
+ok 122 - RP-08 [caixa-preta | partição válida] nome, telefone, endereço e descrição são opcionais
+  ---
+  duration_ms: 0.132413
+  type: 'test'
+  ...
+# Subtest: RP-02 (servidor) [caixa-preta | tabela de decisão] só aceita com GPS, tipo e foto (passo 6, CA01)
+ok 123 - RP-02 (servidor) [caixa-preta | tabela de decisão] só aceita com GPS, tipo e foto (passo 6, CA01)
+  ---
+  duration_ms: 0.218341
+  type: 'test'
+  ...
+# Subtest: RP-03 [caixa-preta | partição inválida] tipo fora da lista do UC01 é rejeitado
+ok 124 - RP-03 [caixa-preta | partição inválida] tipo fora da lista do UC01 é rejeitado
+  ---
+  duration_ms: 0.158888
+  type: 'test'
+  ...
+# Subtest: RP-06 [caixa-preta | valor-limite] descrição: 500 caracteres aceita, 501 rejeita (passo 5)
+ok 125 - RP-06 [caixa-preta | valor-limite] descrição: 500 caracteres aceita, 501 rejeita (passo 5)
+  ---
+  duration_ms: 0.120883
+  type: 'test'
+  ...
+# Subtest: RP-07 [caixa-preta | valor-limite] foto: 2 MB aceita, 2 MB + 1 byte rejeita (RNF02)
+ok 126 - RP-07 [caixa-preta | valor-limite] foto: 2 MB aceita, 2 MB + 1 byte rejeita (RNF02)
+  ---
+  duration_ms: 12.593584
+  type: 'test'
+  ...
+# Subtest: RP-14 [caixa-branca | cobertura de ramos] identificação: id e protocolo ausentes ou de tipo errado
+ok 127 - RP-14 [caixa-branca | cobertura de ramos] identificação: id e protocolo ausentes ou de tipo errado
+  ---
+  duration_ms: 0.369677
+  type: 'test'
+  ...
+# Subtest: RP-14 [caixa-branca | cobertura de ramos] foto: URL já enviada, campo fotoUrl e preenchimento do Base64
+ok 128 - RP-14 [caixa-branca | cobertura de ramos] foto: URL já enviada, campo fotoUrl e preenchimento do Base64
+  ---
+  duration_ms: 18.401315
+  type: 'test'
+  ...
+# Subtest: RP-14 [caixa-branca | cobertura de ramos] coordenadas como texto vazio e como texto numérico
+ok 129 - RP-14 [caixa-branca | cobertura de ramos] coordenadas como texto vazio e como texto numérico
+  ---
+  duration_ms: 0.181399
+  type: 'test'
+  ...
+# Subtest: RP-09 [baseada em risco | duplicidade] reenvio do mesmo reporte devolve o mesmo chamado (CA03)
+ok 130 - RP-09 [baseada em risco | duplicidade] reenvio do mesmo reporte devolve o mesmo chamado (CA03)
+  ---
+  duration_ms: 2.926763
+  type: 'test'
+  ...
+# Subtest: RP-09 [baseada em risco | duplicidade] outro reporte com protocolo já usado é recusado
+ok 131 - RP-09 [baseada em risco | duplicidade] outro reporte com protocolo já usado é recusado
+  ---
+  duration_ms: 1.142447
+  type: 'test'
+  ...
+# Subtest: RP-10 [caixa-branca | ramo de erro] falha ao salvar a foto não cria chamado
+ok 132 - RP-10 [caixa-branca | ramo de erro] falha ao salvar a foto não cria chamado
+  ---
+  duration_ms: 0.36242
+  type: 'test'
+  ...
+# Subtest: RP-15 [baseada em risco | chamado sem localização] QR de poste sem coordenadas e sem GPS é recusado (CA01)
+ok 133 - RP-15 [baseada em risco | chamado sem localização] QR de poste sem coordenadas e sem GPS é recusado (CA01)
+  ---
+  duration_ms: 0.89391
+  type: 'test'
+  ...
+# Subtest: RP-15 [caixa-preta | partição válida] QR de poste cadastrado dispensa o GPS e usa as coordenadas do poste
+ok 134 - RP-15 [caixa-preta | partição válida] QR de poste cadastrado dispensa o GPS e usa as coordenadas do poste
+  ---
+  duration_ms: 0.52674
+  type: 'test'
+  ...
+# Subtest: RP-14 [caixa-branca | cobertura de ramos] com GPS e QR, prevalece o GPS do aparelho e o endereço informado
+ok 135 - RP-14 [caixa-branca | cobertura de ramos] com GPS e QR, prevalece o GPS do aparelho e o endereço informado
+  ---
+  duration_ms: 0.399031
+  type: 'test'
+  ...
+# Subtest: RP-14 [caixa-branca | cobertura de ramos] poste sem retorno do cadastro: usa o GPS; sem endereço: usa o do poste
+ok 136 - RP-14 [caixa-branca | cobertura de ramos] poste sem retorno do cadastro: usa o GPS; sem endereço: usa o do poste
+  ---
+  duration_ms: 0.577884
+  type: 'test'
+  ...
+# Subtest: Rota: agrupa chamados a até 80 m e ordena as paradas a partir do GPS informado
+ok 137 - Rota: agrupa chamados a até 80 m e ordena as paradas a partir do GPS informado
+  ---
+  duration_ms: 3.92008
+  type: 'test'
+  ...
+# Subtest: Rota: exclui fechados, cancelados, GPS ausente, zero e coordenadas fora dos limites
+ok 138 - Rota: exclui fechados, cancelados, GPS ausente, zero e coordenadas fora dos limites
+  ---
+  duration_ms: 0.438769
+  type: 'test'
+  ...
+# Subtest: Rota: não inventa origem e aceita lista vazia com origem válida
+ok 139 - Rota: não inventa origem e aceita lista vazia com origem válida
+  ---
+  duration_ms: 0.579242
+  type: 'test'
+  ...
+# Subtest: Maps: divide a rota para navegadores móveis sem perder paradas e encadeia as origens
+ok 140 - Maps: divide a rota para navegadores móveis sem perder paradas e encadeia as origens
+  ---
+  duration_ms: 0.761187
+  type: 'test'
+  ...
+# Subtest: Infraestrutura SQL: emTransacao executa BEGIN e COMMIT quando a operação tem sucesso
+ok 141 - Infraestrutura SQL: emTransacao executa BEGIN e COMMIT quando a operação tem sucesso
+  ---
+  duration_ms: 1.919906
+  type: 'test'
+  ...
+# Subtest: Infraestrutura SQL: emTransacao executa ROLLBACK automaticamente se ocorrer qualquer falha
+ok 142 - Infraestrutura SQL: emTransacao executa ROLLBACK automaticamente se ocorrer qualquer falha
+  ---
+  duration_ms: 0.808638
+  type: 'test'
+  ...
+# Subtest: Aplicação FechamentoService: fecha chamado, debita estoque e atualiza poste na mesma transação
+ok 143 - Aplicação FechamentoService: fecha chamado, debita estoque e atualiza poste na mesma transação
+  ---
+  duration_ms: 1.76853
+  type: 'test'
+  ...
+# Subtest: Aplicação FechamentoService: bloqueia segundo técnico com 409 Conflito se chamado já estiver fechado
+ok 144 - Aplicação FechamentoService: bloqueia segundo técnico com 409 Conflito se chamado já estiver fechado
+  ---
+  duration_ms: 0.48778
+  type: 'test'
+  ...
+# Subtest: Segurança e AuthService: gera hash scrypt de PIN e bloqueia força bruta com HTTP 429
+ok 145 - Segurança e AuthService: gera hash scrypt de PIN e bloqueia força bruta com HTTP 429
+  ---
+  duration_ms: 143.976113
+  type: 'test'
+  ...
+# Subtest: PWA Cidadão (Camada de Aplicação): SincronizarFila aplica backoff exponencial em falha de rede
+ok 146 - PWA Cidadão (Camada de Aplicação): SincronizarFila aplica backoff exponencial em falha de rede
+  ---
+  duration_ms: 4.954982
+  type: 'test'
+  ...
+# ◇ injected env (9) from .env // tip: ⌘ enable debugging { debug: true }
+# Subtest: CT-01 [Caixa Branca] Arquivo design-tokens.css existe e possui tokens CSS
+ok 147 - CT-01 [Caixa Branca] Arquivo design-tokens.css existe e possui tokens CSS
+  ---
+  duration_ms: 4.550257
+  type: 'test'
+  ...
+# Subtest: CT-02 [Caixa Branca] Arquivo tecnico.css existe e possui estilos da tela
+ok 148 - CT-02 [Caixa Branca] Arquivo tecnico.css existe e possui estilos da tela
+  ---
+  duration_ms: 0.340585
+  type: 'test'
+  ...
+# Subtest: CT-03 [Caixa Branca] Arquivo utilities.css existe e possui classes utilitarias
+ok 149 - CT-03 [Caixa Branca] Arquivo utilities.css existe e possui classes utilitarias
+  ---
+  duration_ms: 0.237135
+  type: 'test'
+  ...
+# Subtest: CT-04 [Caixa Preta] Tela tecnico/index.html renderiza os 4 indicadores visuais de PIN (d0 a d3)
+ok 150 - CT-04 [Caixa Preta] Tela tecnico/index.html renderiza os 4 indicadores visuais de PIN (d0 a d3)
+  ---
+  duration_ms: 4.329024
+  type: 'test'
+  ...
+# Subtest: CT-05 [Caixa Preta] Tela tecnico/index.html possui teclado numerico (0-9) e preenchimento de 4 digitos
+ok 151 - CT-05 [Caixa Preta] Tela tecnico/index.html possui teclado numerico (0-9) e preenchimento de 4 digitos
+  ---
+  duration_ms: 5.572657
+  type: 'test'
+  ...
+# Subtest: CT-06 [Caixa Preta] Tela tecnico/index.html possui botao apagar e funcao de limpeza do PIN
+ok 152 - CT-06 [Caixa Preta] Tela tecnico/index.html possui botao apagar e funcao de limpeza do PIN
+  ---
+  duration_ms: 5.673189
+  type: 'test'
+  ...
+# Subtest: CT-07 [Caixa Branca] Arquivo public/shared/config.js existe e define namespace ILUMINA
+ok 153 - CT-07 [Caixa Branca] Arquivo public/shared/config.js existe e define namespace ILUMINA
+  ---
+  duration_ms: 0.252677
+  type: 'test'
+  ...
+# Subtest: CT-08 [Caixa Branca] config.js define propriedade API_URL
+ok 154 - CT-08 [Caixa Branca] config.js define propriedade API_URL
+  ---
+  duration_ms: 0.223243
+  type: 'test'
+  ...
+# Subtest: CT-09 [Caixa Branca] config.js define string valida para API_URL
+ok 155 - CT-09 [Caixa Branca] config.js define string valida para API_URL
+  ---
+  duration_ms: 0.512257
+  type: 'test'
+  ...
+# Subtest: CT-10 [Caixa Branca] Codigo protege acesso contra window.ILUMINA indefinido (optional chaining)
+ok 156 - CT-10 [Caixa Branca] Codigo protege acesso contra window.ILUMINA indefinido (optional chaining)
+  ---
+  duration_ms: 3.791179
+  type: 'test'
+  ...
+# Subtest: CT-11 [Caixa Preta] Fluxo de login dispara POST /api/auth/login quando USA_API_NODE esta ativo
+ok 157 - CT-11 [Caixa Preta] Fluxo de login dispara POST /api/auth/login quando USA_API_NODE esta ativo
+  ---
+  duration_ms: 1.089626
+  type: 'test'
+  ...
+# Subtest: CT-12 [Caixa Preta] Fluxo de login preserva fallback apiFetchTO quando USA_API_NODE esta falso
+ok 158 - CT-12 [Caixa Preta] Fluxo de login preserva fallback apiFetchTO quando USA_API_NODE esta falso
+  ---
+  duration_ms: 1.22741
+  type: 'test'
+  ...
+# Subtest: CT-13 [Caixa Preta] AuthService aceita formato de PIN valido com 4 digitos ("1234")
+ok 159 - CT-13 [Caixa Preta] AuthService aceita formato de PIN valido com 4 digitos ("1234")
+  ---
+  duration_ms: 93.439467
+  type: 'test'
+  ...
+# Subtest: CT-14 [Caixa Preta] AuthService aceita PIN com zero a esquerda ("0123") preservando string
+ok 160 - CT-14 [Caixa Preta] AuthService aceita PIN com zero a esquerda ("0123") preservando string
+  ---
+  duration_ms: 56.290558
+  type: 'test'
+  ...
+# Subtest: CT-15 [Caixa Preta] AuthService rejeita PIN com 3 digitos ("123") com DadoInvalido
+ok 161 - CT-15 [Caixa Preta] AuthService rejeita PIN com 3 digitos ("123") com DadoInvalido
+  ---
+  duration_ms: 0.971882
+  type: 'test'
+  ...
+# Subtest: CT-16 [Caixa Preta] AuthService rejeita PIN com 5 digitos ("12345") com DadoInvalido
+ok 162 - CT-16 [Caixa Preta] AuthService rejeita PIN com 5 digitos ("12345") com DadoInvalido
+  ---
+  duration_ms: 0.249402
+  type: 'test'
+  ...
+# Subtest: CT-17 [Caixa Preta] AuthService rejeita PIN contendo letra ("12a4") com DadoInvalido
+ok 163 - CT-17 [Caixa Preta] AuthService rejeita PIN contendo letra ("12a4") com DadoInvalido
+  ---
+  duration_ms: 0.174806
+  type: 'test'
+  ...
+# Subtest: CT-18 [Caixa Branca] Conexao ativa com MySQL executando SELECT 1
+ok 164 - CT-18 [Caixa Branca] Conexao ativa com MySQL executando SELECT 1
+  ---
+  duration_ms: 4.038245
+  type: 'test'
+  ...
+# Subtest: CT-19 [Caixa Branca] Tabelas usuarios, sessoes e tentativas_login existem no MySQL
+ok 165 - CT-19 [Caixa Branca] Tabelas usuarios, sessoes e tentativas_login existem no MySQL
+  ---
+  duration_ms: 1.722561
+  type: 'test'
+  ...
+# Subtest: CT-20 [Caixa Branca] Existe tecnico ativo na tabela usuarios com pin_hash no formato scrypt$
+ok 166 - CT-20 [Caixa Branca] Existe tecnico ativo na tabela usuarios com pin_hash no formato scrypt$
+  ---
+  duration_ms: 3.477988
+  type: 'test'
+  ...
+# Subtest: CT-21 [Caixa Preta] Login real no MySQL com PIN "0123" gera sessao valida na tabela sessoes
+ok 167 - CT-21 [Caixa Preta] Login real no MySQL com PIN "0123" gera sessao valida na tabela sessoes
+  ---
+  duration_ms: 53.380951
+  type: 'test'
+  ...
+# Subtest: CT-22 [Caixa Preta] Login real no MySQL rejeita "123" comprovando preservacao do zero a esquerda em "0123"
+ok 168 - CT-22 [Caixa Preta] Login real no MySQL rejeita "123" comprovando preservacao do zero a esquerda em "0123"
+  ---
+  duration_ms: 0.316061
+  type: 'test'
+  ...
+# Subtest: CT-23 [Caixa Preta] 5 tentativas incorretas de PIN geram bloqueio (MuitasTentativas)
+ok 169 - CT-23 [Caixa Preta] 5 tentativas incorretas de PIN geram bloqueio (MuitasTentativas)
+  ---
+  duration_ms: 266.913745
+  type: 'test'
+  ...
+# Subtest: CT-24 [Caixa Preta] Retroceder o tempo em 16 min no MySQL libera o login bloqueado pelo CT-23
+ok 170 - CT-24 [Caixa Preta] Retroceder o tempo em 16 min no MySQL libera o login bloqueado pelo CT-23
+  ---
+  duration_ms: 58.087246
+  type: 'test'
+  ...
+# Subtest: CT-25 [Caixa Preta] 8 req/min consecutivas geram HTTP 429 no Rate Limiter (Middleware)
+ok 171 - CT-25 [Caixa Preta] 8 req/min consecutivas geram HTTP 429 no Rate Limiter (Middleware)
+  ---
+  duration_ms: 0.830625
+  type: 'test'
+  ...
+# Subtest: CT-26 [Caixa Preta] 7 req/min consecutivas nao bloqueiam a requisição HTTP
+ok 172 - CT-26 [Caixa Preta] 7 req/min consecutivas nao bloqueiam a requisição HTTP
+  ---
+  duration_ms: 0.177817
+  type: 'test'
+  ...
+# Subtest: CT-27 [Caixa Preta] Rate limiter HTTP expira após janela de 1 minuto e libera requisição
+ok 173 - CT-27 [Caixa Preta] Rate limiter HTTP expira após janela de 1 minuto e libera requisição
+  ---
+  duration_ms: 0.58966
+  type: 'test'
+  ...
+# Subtest: CT-28 [Caixa Branca] Bloqueio do banco e Rate Limiter HTTP atuam em camadas independentes
+ok 174 - CT-28 [Caixa Branca] Bloqueio do banco e Rate Limiter HTTP atuam em camadas independentes
+  ---
+  duration_ms: 235.05247
+  type: 'test'
+  ...
+# Subtest: TN-01 [caixa-preta | partição] atende as ações das telas que faltavam e deixa as já migradas com a tela
+ok 175 - TN-01 [caixa-preta | partição] atende as ações das telas que faltavam e deixa as já migradas com a tela
+  ---
+  duration_ms: 8.052731
+  type: 'test'
+  ...
+# Subtest: TN-02 [caixa-preta | fluxo principal] almox_login vai para POST /api/auth/almoxarifado e devolve o token
+ok 176 - TN-02 [caixa-preta | fluxo principal] almox_login vai para POST /api/auth/almoxarifado e devolve o token
+  ---
+  duration_ms: 1.462379
+  type: 'test'
+  ...
+# Subtest: TN-03 [caixa-preta | fluxo alternativo] almox_login recusado devolve a mensagem da API (PIN errado ou bloqueio)
+ok 177 - TN-03 [caixa-preta | fluxo alternativo] almox_login recusado devolve a mensagem da API (PIN errado ou bloqueio)
+  ---
+  duration_ms: 0.381734
+  type: 'test'
+  ...
+# Subtest: TN-04 [caixa-preta | fluxo principal] estoque_list converte os itens da API para a lista da tela
+ok 178 - TN-04 [caixa-preta | fluxo principal] estoque_list converte os itens da API para a lista da tela
+  ---
+  duration_ms: 15.356997
+  type: 'test'
+  ...
+# Subtest: TN-05 [caixa-preta | fluxo principal] estoque_upsert e estoque_delete usam a rota do item, com o nome codificado
+ok 179 - TN-05 [caixa-preta | fluxo principal] estoque_upsert e estoque_delete usam a rota do item, com o nome codificado
+  ---
+  duration_ms: 1.640024
+  type: 'test'
+  ...
+# Subtest: TN-06 [caixa-preta | fluxo de exceção] estoque_upsert recusado devolve a mensagem de validação da API
+ok 180 - TN-06 [caixa-preta | fluxo de exceção] estoque_upsert recusado devolve a mensagem de validação da API
+  ---
+  duration_ms: 0.301281
+  type: 'test'
+  ...
+# Subtest: TN-07 [caixa-preta | valor limite] missao_create converte a data dd/mm/aaaa e os itens; sem data usa hoje
+ok 181 - TN-07 [caixa-preta | valor limite] missao_create converte a data dd/mm/aaaa e os itens; sem data usa hoje
+  ---
+  duration_ms: 0.648077
+  type: 'test'
+  ...
+# Subtest: TN-08 [caixa-preta | fluxo principal] missao_list mostra situação, saída, retorno e consumo de cada missão
+ok 182 - TN-08 [caixa-preta | fluxo principal] missao_list mostra situação, saída, retorno e consumo de cada missão
+  ---
+  duration_ms: 0.868434
+  type: 'test'
+  ...
+# Subtest: TN-09 [caixa-preta | fluxo principal] missao_return envia o retorno de cada item para a missão
+ok 183 - TN-09 [caixa-preta | fluxo principal] missao_return envia o retorno de cada item para a missão
+  ---
+  duration_ms: 0.398908
+  type: 'test'
+  ...
+# Subtest: TN-10 [caixa-preta | fluxo principal] material_report junta estoque e missões e marca o que precisa repor
+ok 184 - TN-10 [caixa-preta | fluxo principal] material_report junta estoque e missões e marca o que precisa repor
+  ---
+  duration_ms: 0.618337
+  type: 'test'
+  ...
+# Subtest: TN-11 [caixa-preta | fluxo principal] get_poste_history converte o poste e separa chamados abertos e atendidos
+ok 185 - TN-11 [caixa-preta | fluxo principal] get_poste_history converte o poste e separa chamados abertos e atendidos
+  ---
+  duration_ms: 1.560658
+  type: 'test'
+  ...
+# Subtest: TN-12 [caixa-preta | fluxo alternativo] get_poste_history de poste não cadastrado mostra "Poste não cadastrado" (404 vira poste nulo)
+ok 186 - TN-12 [caixa-preta | fluxo alternativo] get_poste_history de poste não cadastrado mostra "Poste não cadastrado" (404 vira poste nulo)
+  ---
+  duration_ms: 0.288576
+  type: 'test'
+  ...
+# Subtest: TN-13 [caixa-preta | fluxo principal] list_postes converte coordenadas, foto e contagem de atendimentos
+ok 187 - TN-13 [caixa-preta | fluxo principal] list_postes converte coordenadas, foto e contagem de atendimentos
+  ---
+  duration_ms: 0.624693
+  type: 'test'
+  ...
+# Subtest: TN-14 [caixa-preta | fluxo principal] search busca o protocolo e devolve o registro no formato da lista
+ok 188 - TN-14 [caixa-preta | fluxo principal] search busca o protocolo e devolve o registro no formato da lista
+  ---
+  duration_ms: 0.55318
+  type: 'test'
+  ...
+# Subtest: TN-15 [caixa-preta | fluxo alternativo] search: protocolo inexistente dá registro nulo; sessão vencida avisa a tela
+ok 189 - TN-15 [caixa-preta | fluxo alternativo] search: protocolo inexistente dá registro nulo; sessão vencida avisa a tela
+  ---
+  duration_ms: 0.375316
+  type: 'test'
+  ...
+# Subtest: TN-16 [caixa-preta | risco: reenvio] attempt envia a tentativa com um operacao_id que se mantém no reenvio
+ok 190 - TN-16 [caixa-preta | risco: reenvio] attempt envia a tentativa com um operacao_id que se mantém no reenvio
+  ---
+  duration_ms: 2.455889
+  type: 'test'
+  ...
+# Subtest: TN-17 [caixa-preta | fluxo de exceção] attempt com sessão vencida avisa a tela; chamado fechado mostra o motivo
+ok 191 - TN-17 [caixa-preta | fluxo de exceção] attempt com sessão vencida avisa a tela; chamado fechado mostra o motivo
+  ---
+  duration_ms: 0.305538
+  type: 'test'
+  ...
+# Subtest: TN-18 [caixa-preta | risco: rede] sem conexão o erro chega à tela, que mostra "Sem conexão"
+ok 192 - TN-18 [caixa-preta | risco: rede] sem conexão o erro chega à tela, que mostra "Sem conexão"
+  ---
+  duration_ms: 0.748397
+  type: 'test'
+  ...
+# Subtest: TN-19 [caixa-preta | partição inválida] ação desconhecida não chama a rede e responde que não está disponível
+ok 193 - TN-19 [caixa-preta | partição inválida] ação desconhecida não chama a rede e responde que não está disponível
+  ---
+  duration_ms: 0.610531
+  type: 'test'
+  ...
+# Subtest: TN-20 [caixa-branca] o tempo limite pedido pela tela chega ao ApiClient
+ok 194 - TN-20 [caixa-branca] o tempo limite pedido pela tela chega ao ApiClient
+  ---
+  duration_ms: 1.415945
+  type: 'test'
+  ...
+# Subtest: TN-30 [integração | DEF-16] almoxarife entra com o próprio PIN; o PIN do técnico não abre o almoxarifado
+ok 195 - TN-30 [integração | DEF-16] almoxarife entra com o próprio PIN; o PIN do técnico não abre o almoxarifado
+  ---
+  duration_ms: 272.080469
+  type: 'test'
+  ...
+# Subtest: TN-31 [integração | DEF-16] estoque: cadastrar, listar, editar e excluir pela tela
+ok 196 - TN-31 [integração | DEF-16] estoque: cadastrar, listar, editar e excluir pela tela
+  ---
+  duration_ms: 79.235299
+  type: 'test'
+  ...
+# Subtest: TN-32 [integração | DEF-16] missão: a saída debita o estoque, o retorno devolve e o relatório mostra o consumo
+ok 197 - TN-32 [integração | DEF-16] missão: a saída debita o estoque, o retorno devolve e o relatório mostra o consumo
+  ---
+  duration_ms: 89.039167
+  type: 'test'
+  ...
+# Subtest: TN-33 [integração | perfis] o técnico não usa as rotas do almoxarifado
+ok 198 - TN-33 [integração | perfis] o técnico não usa as rotas do almoxarifado
+  ---
+  duration_ms: 48.920435
+  type: 'test'
+  ...
+# Subtest: TN-34 [integração | DEF-15] histórico do poste, poste não cadastrado e relatório de postes
+ok 199 - TN-34 [integração | DEF-15] histórico do poste, poste não cadastrado e relatório de postes
+  ---
+  duration_ms: 67.100729
+  type: 'test'
+  ...
+# Subtest: TN-35 [integração] busca por protocolo e tentativa sem resolução pela tela do técnico
+ok 200 - TN-35 [integração] busca por protocolo e tentativa sem resolução pela tela do técnico
+  ---
+  duration_ms: 57.958841
+  type: 'test'
+  ...
+# Subtest: TN-21 [caixa-preta | DEF-15 e DEF-16] com a API Node, as ações das telas que faltavam vão pelo adaptador, com o tempo limite da tela
+ok 201 - TN-21 [caixa-preta | DEF-15 e DEF-16] com a API Node, as ações das telas que faltavam vão pelo adaptador, com o tempo limite da tela
+  ---
+  duration_ms: 16.600962
+  type: 'test'
+  ...
+# Subtest: TN-22 [caixa-preta | regressão] com o Apps Script, as mesmas ações continuam no formato antigo (text/plain com action)
+ok 202 - TN-22 [caixa-preta | regressão] com o Apps Script, as mesmas ações continuam no formato antigo (text/plain com action)
+  ---
+  duration_ms: 10.555787
+  type: 'test'
+  ...
+# Subtest: TN-23 [caixa-preta | regressão] com a API Node, o fechamento continua indo direto para a rota REST da tela (UC05)
+ok 203 - TN-23 [caixa-preta | regressão] com a API Node, o fechamento continua indo direto para a rota REST da tela (UC05)
+  ---
+  duration_ms: 1.134392
+  type: 'test'
+  ...
+# Subtest: TN-24 [caixa-preta | DEF-16] login do almoxarifado recusado mostra o motivo da API, não sempre "PIN incorreto."
+ok 204 - TN-24 [caixa-preta | DEF-16] login do almoxarifado recusado mostra o motivo da API, não sempre "PIN incorreto."
+  ---
+  duration_ms: 3.792266
+  type: 'test'
+  ...
+# Subtest: TN-25 [caixa-preta | fluxo principal] login do almoxarifado aceito guarda o token e abre o estoque
+ok 205 - TN-25 [caixa-preta | fluxo principal] login do almoxarifado aceito guarda o token e abre o estoque
+  ---
+  duration_ms: 1.51039
+  type: 'test'
+  ...
+# Subtest: TN-26 [caixa-branca] o adaptador entra no cache do service worker do técnico (o painel abre sem internet)
+ok 206 - TN-26 [caixa-branca] o adaptador entra no cache do service worker do técnico (o painel abre sem internet)
+  ---
+  duration_ms: 0.236859
+  type: 'test'
+  ...
+# Subtest: TN-27 [caixa-preta | fluxo de exceção] almoxarifado mostra o motivo da recusa da API ao salvar, excluir, registrar saída e retorno
+ok 207 - TN-27 [caixa-preta | fluxo de exceção] almoxarifado mostra o motivo da recusa da API ao salvar, excluir, registrar saída e retorno
+  ---
+  duration_ms: 8.651343
+  type: 'test'
+  ...
+# Subtest: CBN-01 flushQueue (cidadão): sem internet não lê a fila nem envia
+ok 208 - CBN-01 flushQueue (cidadão): sem internet não lê a fila nem envia
+  ---
+  duration_ms: 3.914634
+  type: 'test'
+  ...
+# Subtest: CBN-02 flushQueue (cidadão): endereço do servidor não configurado ("__...") não envia
+ok 209 - CBN-02 flushQueue (cidadão): endereço do servidor não configurado ("__...") não envia
+  ---
+  duration_ms: 1.144405
+  type: 'test'
+  ...
+# Subtest: CBN-03 flushQueue (cidadão): erro ao ler o banco do aparelho encerra sem enviar e sem lançar erro
+ok 210 - CBN-03 flushQueue (cidadão): erro ao ler o banco do aparelho encerra sem enviar e sem lançar erro
+  ---
+  duration_ms: 1.422664
+  type: 'test'
+  ...
+# Subtest: CBN-04 flushQueue (cidadão): fila vazia encerra sem enviar
+ok 211 - CBN-04 flushQueue (cidadão): fila vazia encerra sem enviar
+  ---
+  duration_ms: 0.981925
+  type: 'test'
+  ...
+# Subtest: CBN-05 flushQueue (cidadão): envio aceito (API Node) apaga o item e atualiza o aviso
+ok 212 - CBN-05 flushQueue (cidadão): envio aceito (API Node) apaga o item e atualiza o aviso
+  ---
+  duration_ms: 2.085971
+  type: 'test'
+  ...
+# Subtest: CBN-06 flushQueue (cidadão): recusa do servidor (API Node) mantém o item e soma 1 tentativa com o motivo
+ok 213 - CBN-06 flushQueue (cidadão): recusa do servidor (API Node) mantém o item e soma 1 tentativa com o motivo
+  ---
+  duration_ms: 2.327389
+  type: 'test'
+  ...
+# Subtest: CBN-07 flushQueue (cidadão): resposta vazia conta como recusa ("server error")
+ok 214 - CBN-07 flushQueue (cidadão): resposta vazia conta como recusa ("server error")
+  ---
+  duration_ms: 1.13097
+  type: 'test'
+  ...
+# Subtest: CBN-08 flushQueue (cidadão): erro de rede mantém o item, soma 1 tentativa e guarda a mensagem do erro
+ok 215 - CBN-08 flushQueue (cidadão): erro de rede mantém o item, soma 1 tentativa e guarda a mensagem do erro
+  ---
+  duration_ms: 1.185235
+  type: 'test'
+  ...
+# Subtest: CBN-09 flushQueue (cidadão): erro de rede sem mensagem é guardado como "network error"
+ok 216 - CBN-09 flushQueue (cidadão): erro de rede sem mensagem é guardado como "network error"
+  ---
+  duration_ms: 1.062174
+  type: 'test'
+  ...
+# Subtest: CBN-10 flushQueue (cidadão): valor limite — com 4 tentativas ainda envia; com 5 descarta sem enviar
+ok 217 - CBN-10 flushQueue (cidadão): valor limite — com 4 tentativas ainda envia; com 5 descarta sem enviar
+  ---
+  duration_ms: 1.095924
+  type: 'test'
+  ...
+# Subtest: CBN-11 flushQueue (cidadão): falha ao apagar um item descartado não interrompe a fila
+ok 218 - CBN-11 flushQueue (cidadão): falha ao apagar um item descartado não interrompe a fila
+  ---
+  duration_ms: 1.003828
+  type: 'test'
+  ...
+# Subtest: CBN-12 flushQueue (cidadão): falha ao gravar a tentativa depois de um erro de rede não interrompe a fila
+ok 219 - CBN-12 flushQueue (cidadão): falha ao gravar a tentativa depois de um erro de rede não interrompe a fila
+  ---
+  duration_ms: 1.115971
+  type: 'test'
+  ...
+# Subtest: CBN-13 flushQueue (cidadão): falha no 1º item não impede o envio do 2º
+ok 220 - CBN-13 flushQueue (cidadão): falha no 1º item não impede o envio do 2º
+  ---
+  duration_ms: 0.980738
+  type: 'test'
+  ...
+# Subtest: CBN-14 flushQueue (cidadão): reporte descartado após 5 tentativas deve avisar o cidadão
+not ok 221 - CBN-14 flushQueue (cidadão): reporte descartado após 5 tentativas deve avisar o cidadão # TODO Defeito DEF-03 — descarte silencioso (UC03 regra de negócio)
+  ---
+  duration_ms: 1.654767
+  type: 'test'
+  location: '/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apoio/casos-cliente.js:172:3'
+  failureType: 'testCodeFailure'
+  error: 'o reporte foi apagado e só houve console.warn, que o cidadão não vê'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apoio/casos-cliente.js:176:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CBN-15 flushQueue (cidadão): três sincronizações ao mesmo tempo enviam o reporte uma única vez
+not ok 222 - CBN-15 flushQueue (cidadão): três sincronizações ao mesmo tempo enviam o reporte uma única vez # TODO Defeito DEF-04 — falta trava contra execução simultânea
+  ---
+  duration_ms: 1.570133
+  type: 'test'
+  location: '/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apoio/casos-cliente.js:179:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    o mesmo protocolo foi enviado 3 vezes
+
+    3 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apoio/casos-cliente.js:182:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CBN-16 updatePendingBanner: esconde com 0; singular com 1; plural com 3
+ok 223 - CBN-16 updatePendingBanner: esconde com 0; singular com 1; plural com 3
+  ---
+  duration_ms: 3.203178
+  type: 'test'
+  ...
+# Subtest: CBN-17 updatePendingBanner: erro no banco ou tela sem o aviso não quebram o app
+ok 224 - CBN-17 updatePendingBanner: erro no banco ou tela sem o aviso não quebram o app
+  ---
+  duration_ms: 1.91491
+  type: 'test'
+  ...
+# Subtest: CBN-18 submitReport: segundo toque durante o envio é ignorado
+ok 225 - CBN-18 submitReport: segundo toque durante o envio é ignorado
+  ---
+  duration_ms: 1.402514
+  type: 'test'
+  ...
+# Subtest: CBN-19 submitReport: com internet e envio aceito (API Node), mostra "enviado" sem gravar na fila
+ok 226 - CBN-19 submitReport: com internet e envio aceito (API Node), mostra "enviado" sem gravar na fila
+  ---
+  duration_ms: 1.164054
+  type: 'test'
+  ...
+# Subtest: CBN-20 submitReport: com internet e recusa (API Node), guarda na fila
+ok 227 - CBN-20 submitReport: com internet e recusa (API Node), guarda na fila
+  ---
+  duration_ms: 5.46714
+  type: 'test'
+  ...
+# Subtest: CBN-21 submitReport: com internet e erro de rede, guarda na fila
+ok 228 - CBN-21 submitReport: com internet e erro de rede, guarda na fila
+  ---
+  duration_ms: 1.144087
+  type: 'test'
+  ...
+# Subtest: CBN-22 submitReport: envio e gravação falham — mensagem de erro e botão liberado (UC01-E1)
+ok 229 - CBN-22 submitReport: envio e gravação falham — mensagem de erro e botão liberado (UC01-E1)
+  ---
+  duration_ms: 1.141632
+  type: 'test'
+  ...
+# Subtest: CBN-23 submitReport: sem internet grava direto na fila, sem tentar enviar
+ok 230 - CBN-23 submitReport: sem internet grava direto na fila, sem tentar enviar
+  ---
+  duration_ms: 1.039719
+  type: 'test'
+  ...
+# Subtest: CBN-24 submitReport: sem internet e sem conseguir gravar — mensagem de erro (UC01-E1)
+ok 231 - CBN-24 submitReport: sem internet e sem conseguir gravar — mensagem de erro (UC01-E1)
+  ---
+  duration_ms: 1.157373
+  type: 'test'
+  ...
+# Subtest: CBN-47 submitReport: durante o envio o botão fica travado e marcado "Enviando…"
+ok 232 - CBN-47 submitReport: durante o envio o botão fica travado e marcado "Enviando…"
+  ---
+  duration_ms: 1.004607
+  type: 'test'
+  ...
+# Subtest: CBN-25 submitReport: com internet e servidor não configurado ("__..."), guarda na fila
+ok 233 - CBN-25 submitReport: com internet e servidor não configurado ("__..."), guarda na fila
+  ---
+  duration_ms: 1.99169
+  type: 'test'
+  ...
+# Subtest: CBN-46 submitReport: recusa sem motivo é registrada como "server error" e guardada na fila
+ok 234 - CBN-46 submitReport: recusa sem motivo é registrada como "server error" e guardada na fila
+  ---
+  duration_ms: 1.019207
+  type: 'test'
+  ...
+# Subtest: CBN-26 postReport: envia ao endereço do API Node no formato que ele aceita
+ok 235 - CBN-26 postReport: envia ao endereço do API Node no formato que ele aceita
+  ---
+  duration_ms: 2.046953
+  type: 'test'
+  ...
+# Subtest: CBN-27 postReport: limite de 60 s, timer limpo e resposta lida
+ok 236 - CBN-27 postReport: limite de 60 s, timer limpo e resposta lida
+  ---
+  duration_ms: 1.377832
+  type: 'test'
+  ...
+# Subtest: CBN-28 postReport: resposta que não é JSON vira recusa ("resposta inválida do servidor")
+ok 237 - CBN-28 postReport: resposta que não é JSON vira recusa ("resposta inválida do servidor")
+  ---
+  duration_ms: 1.29732
+  type: 'test'
+  ...
+# Subtest: CBN-29 postReport: erro de rede é repassado e o timer é limpo
+ok 238 - CBN-29 postReport: erro de rede é repassado e o timer é limpo
+  ---
+  duration_ms: 1.61863
+  type: 'test'
+  ...
+# Subtest: CBN-30 postReport: depois de 60 s sem resposta a requisição é cancelada
+ok 239 - CBN-30 postReport: depois de 60 s sem resposta a requisição é cancelada
+  ---
+  duration_ms: 32.308787
+  type: 'test'
+  ...
+# Subtest: CBN-31 generateProtocol: formato IC-AAMMDD-XXXXX com zero à esquerda no mês e no dia
+ok 240 - CBN-31 generateProtocol: formato IC-AAMMDD-XXXXX com zero à esquerda no mês e no dia
+  ---
+  duration_ms: 1.995933
+  type: 'test'
+  ...
+# Subtest: CBN-32 buildPayload: a mensagem do reporte leva protocolo, tipo, GPS, foto e textos limpos
+ok 241 - CBN-32 buildPayload: a mensagem do reporte leva protocolo, tipo, GPS, foto e textos limpos
+  ---
+  duration_ms: 3.4294
+  type: 'test'
+  ...
+# Subtest: CBN-33 flushQueue (técnico): sem internet não envia e não atualiza o aviso
+ok 242 - CBN-33 flushQueue (técnico): sem internet não envia e não atualiza o aviso
+  ---
+  duration_ms: 3.638814
+  type: 'test'
+  ...
+# Subtest: CBN-34 flushQueue (técnico): sem sessão (sem PIN) não envia
+ok 243 - CBN-34 flushQueue (técnico): sem sessão (sem PIN) não envia
+  ---
+  duration_ms: 1.816969
+  type: 'test'
+  ...
+# Subtest: CBN-35 flushQueue (técnico): fila vazia libera a trava e atualiza o aviso
+ok 244 - CBN-35 flushQueue (técnico): fila vazia libera a trava e atualiza o aviso
+  ---
+  duration_ms: 3.114407
+  type: 'test'
+  ...
+# Subtest: CBN-36 flushQueue (técnico): todos aceitos (API Node) são apagados na ordem da fila
+ok 245 - CBN-36 flushQueue (técnico): todos aceitos (API Node) são apagados na ordem da fila
+  ---
+  duration_ms: 1.800778
+  type: 'test'
+  ...
+# Subtest: CBN-37 flushQueue (técnico): sessão expirada (API Node) interrompe e mantém a fila
+ok 246 - CBN-37 flushQueue (técnico): sessão expirada (API Node) interrompe e mantém a fila
+  ---
+  duration_ms: 1.448961
+  type: 'test'
+  ...
+# Subtest: CBN-38 flushQueue (técnico): erro de rede interrompe e mantém a fila
+ok 247 - CBN-38 flushQueue (técnico): erro de rede interrompe e mantém a fila
+  ---
+  duration_ms: 1.55415
+  type: 'test'
+  ...
+# Subtest: CBN-39 flushQueue (técnico): três sincronizações ao mesmo tempo enviam cada fechamento uma vez (trava)
+ok 248 - CBN-39 flushQueue (técnico): três sincronizações ao mesmo tempo enviam cada fechamento uma vez (trava)
+  ---
+  duration_ms: 1.664238
+  type: 'test'
+  ...
+# Subtest: CBN-40 flushQueue (técnico): erro ao ler a fila libera a trava, mas o erro escapa da função
+ok 249 - CBN-40 flushQueue (técnico): erro ao ler a fila libera a trava, mas o erro escapa da função
+  ---
+  duration_ms: 1.707773
+  type: 'test'
+  ...
+# Subtest: CBN-41 flushQueue (técnico): erro do servidor em um fechamento não trava os seguintes
+ok 250 - CBN-41 flushQueue (técnico): erro do servidor em um fechamento não trava os seguintes
+  ---
+  duration_ms: 2.01363
+  type: 'test'
+  ...
+# Subtest: CBN-42 apiFetchTO: fechamento vai ao endereço e formato do API Node
+ok 251 - CBN-42 apiFetchTO: fechamento vai ao endereço e formato do API Node
+  ---
+  duration_ms: 3.366654
+  type: 'test'
+  ...
+# Subtest: CBN-43 apiFetchTO: usa 15 s por padrão, limpa o timer e cancela ao fim do tempo
+ok 252 - CBN-43 apiFetchTO: usa 15 s por padrão, limpa o timer e cancela ao fim do tempo
+  ---
+  duration_ms: 2.16975
+  type: 'test'
+  ...
+# Subtest: CBN-44 renderPendingBanner: esconde com 0; singular/plural; "enviando…" e "sem sinal"; tela sem aviso
+ok 253 - CBN-44 renderPendingBanner: esconde com 0; singular/plural; "enviando…" e "sem sinal"; tela sem aviso
+  ---
+  duration_ms: 4.232196
+  type: 'test'
+  ...
+# Subtest: CBN-45 queueCount: conta a fila e devolve 0 se o banco falhar (o limite de 10 deixa de valer)
+ok 254 - CBN-45 queueCount: conta a fila e devolve 0 se o banco falhar (o limite de 10 deixa de valer)
+  ---
+  duration_ms: 1.406261
+  type: 'test'
+  ...
+# Subtest: CBN-50 integração (cidadão ↔ API Node): a fila deve esvaziar quando a API está no ar
+ok 255 - CBN-50 integração (cidadão ↔ API Node): a fila deve esvaziar quando a API está no ar
+  ---
+  duration_ms: 152.887286
+  type: 'test'
+  ...
+# Subtest: CBN-51 integração (cidadão ↔ API Node): a mensagem vai em JSON, com id, e a API grava o chamado
+ok 256 - CBN-51 integração (cidadão ↔ API Node): a mensagem vai em JSON, com id, e a API grava o chamado
+  ---
+  duration_ms: 12.088347
+  type: 'test'
+  ...
+# Subtest: CBN-52 integração (técnico ↔ API Node): o fechamento na fila deve ser registrado
+ok 257 - CBN-52 integração (técnico ↔ API Node): o fechamento na fila deve ser registrado
+  ---
+  duration_ms: 73.24185
+  type: 'test'
+  ...
+# Subtest: CBN-53 integração (técnico ↔ API Node): com sessão inválida a API responde 401 e a fila fica guardada
+ok 258 - CBN-53 integração (técnico ↔ API Node): com sessão inválida a API responde 401 e a fila fica guardada
+  ---
+  duration_ms: 9.345913
+  type: 'test'
+  ...
+# Subtest: CBN-55 buildPayload: a mensagem do reporte deve levar o id único exigido pela API Node
+ok 259 - CBN-55 buildPayload: a mensagem do reporte deve levar o id único exigido pela API Node
+  ---
+  duration_ms: 1.106234
+  type: 'test'
+  ...
+# Subtest: CBN-54 submitReport: o motivo de uma recusa da API deve ser legível
+not ok 260 - CBN-54 submitReport: o motivo de uma recusa da API deve ser legível # TODO Defeito DEF-12 — o objeto de erro da API vira "[object Object]"
+  ---
+  duration_ms: 1.161399
+  type: 'test'
+  location: '/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/api-node/caixa-branca/cliente.test.js:110:1'
+  failureType: 'testCodeFailure'
+  error: 'registro do app: Submit online falhou, enfileirando: Error: [object Object]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Submit online falhou, enfileirando: Error: [object Object]'
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/api-node/caixa-branca/cliente.test.js:117:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CBN-56 postReport: reporte antigo da fila, sem id, ganha um id que se mantém no reenvio
+ok 261 - CBN-56 postReport: reporte antigo da fila, sem id, ganha um id que se mantém no reenvio
+  ---
+  duration_ms: 1.17854
+  type: 'test'
+  ...
+# Subtest: CBN-60 coordenadasValidas: limites do globo (±90 e ±180) são aceitos; um passo além é recusado
+ok 262 - CBN-60 coordenadasValidas: limites do globo (±90 e ±180) são aceitos; um passo além é recusado
+  ---
+  duration_ms: 1.197685
+  type: 'test'
+  ...
+# Subtest: CBN-61 coordenadasValidas: o ponto (0,0) é recusado; 0,0001 já é aceito
+ok 263 - CBN-61 coordenadasValidas: o ponto (0,0) é recusado; 0,0001 já é aceito
+  ---
+  duration_ms: 0.132873
+  type: 'test'
+  ...
+# Subtest: CBN-62 coordenadasValidas: valores vazios, nulos ou não numéricos são recusados
+ok 264 - CBN-62 coordenadasValidas: valores vazios, nulos ou não numéricos são recusados
+  ---
+  duration_ms: 0.160028
+  type: 'test'
+  ...
+# Subtest: CBN-63 validarNovoChamado: reporte completo é válido
+ok 265 - CBN-63 validarNovoChamado: reporte completo é válido
+  ---
+  duration_ms: 1.510789
+  type: 'test'
+  ...
+# Subtest: CBN-64 validarNovoChamado: sem id (como o app envia hoje) é inválido
+ok 266 - CBN-64 validarNovoChamado: sem id (como o app envia hoje) é inválido
+  ---
+  duration_ms: 0.552093
+  type: 'test'
+  ...
+# Subtest: CBN-65 validarNovoChamado: id que não é texto, sem protocolo e tipo em branco geram um erro cada
+ok 267 - CBN-65 validarNovoChamado: id que não é texto, sem protocolo e tipo em branco geram um erro cada
+  ---
+  duration_ms: 0.170261
+  type: 'test'
+  ...
+# Subtest: CBN-66 validarNovoChamado: sem GPS válido só é aceito com o poste do QR
+ok 268 - CBN-66 validarNovoChamado: sem GPS válido só é aceito com o poste do QR
+  ---
+  duration_ms: 0.98635
+  type: 'test'
+  ...
+# Subtest: CBN-67 criarChamado: dados inválidos são recusados antes de salvar foto ou gravar
+ok 269 - CBN-67 criarChamado: dados inválidos são recusados antes de salvar foto ou gravar
+  ---
+  duration_ms: 1.183295
+  type: 'test'
+  ...
+# Subtest: CBN-68 criarChamado: o mesmo reporte enviado duas vezes (mesmo id) gera um único chamado
+ok 270 - CBN-68 criarChamado: o mesmo reporte enviado duas vezes (mesmo id) gera um único chamado
+  ---
+  duration_ms: 0.607057
+  type: 'test'
+  ...
+# Subtest: CBN-69 criarChamado: mesmo protocolo com outro id é conflito (409) e não duplica
+ok 271 - CBN-69 criarChamado: mesmo protocolo com outro id é conflito (409) e não duplica
+  ---
+  duration_ms: 0.857754
+  type: 'test'
+  ...
+# Subtest: CBN-70 criarChamado: pelo QR sem GPS, usa as coordenadas e o endereço do poste
+ok 272 - CBN-70 criarChamado: pelo QR sem GPS, usa as coordenadas e o endereço do poste
+  ---
+  duration_ms: 0.873107
+  type: 'test'
+  ...
+# Subtest: CBN-71 fecharChamado: reenvio com o mesmo operacao_id não fecha de novo nem baixa o estoque duas vezes (CA04)
+ok 273 - CBN-71 fecharChamado: reenvio com o mesmo operacao_id não fecha de novo nem baixa o estoque duas vezes (CA04)
+  ---
+  duration_ms: 1.352202
+  type: 'test'
+  ...
+# Subtest: CBN-72 fecharChamado: chamado já fechado por outra operação é conflito (409)
+ok 274 - CBN-72 fecharChamado: chamado já fechado por outra operação é conflito (409)
+  ---
+  duration_ms: 0.25078
+  type: 'test'
+  ...
+# Subtest: CBN-73 fecharChamado: chamado inexistente é 404
+ok 275 - CBN-73 fecharChamado: chamado inexistente é 404
+  ---
+  duration_ms: 0.187646
+  type: 'test'
+  ...
+# Subtest: CBN-74 fecharChamado: sem operacao_id (como o app envia hoje) é recusado
+ok 276 - CBN-74 fecharChamado: sem operacao_id (como o app envia hoje) é recusado
+  ---
+  duration_ms: 0.201725
+  type: 'test'
+  ...
+# Subtest: CBN-75 validarFechamentoCampo: valor limite da quantidade de material (0 recusa, 1 aceita)
+ok 277 - CBN-75 validarFechamentoCampo: valor limite da quantidade de material (0 recusa, 1 aceita)
+  ---
+  duration_ms: 0.16534
+  type: 'test'
+  ...
+# Subtest: CBN-76 API: corpo em formulário (como o app do cidadão envia) é recusado com 400 JSON_INVALIDO
+ok 278 - CBN-76 API: corpo em formulário (como o app do cidadão envia) é recusado com 400 JSON_INVALIDO
+  ---
+  duration_ms: 111.861123
+  type: 'test'
+  ...
+# Subtest: CBN-77 API: JSON sem id é recusado com 400 e o campo é apontado
+ok 279 - CBN-77 API: JSON sem id é recusado com 400 e o campo é apontado
+  ---
+  duration_ms: 8.058364
+  type: 'test'
+  ...
+# Subtest: CBN-78 API: JSON com id é aceito (201) e o reenvio devolve o mesmo chamado sem duplicar
+ok 280 - CBN-78 API: JSON com id é aceito (201) e o reenvio devolve o mesmo chamado sem duplicar
+  ---
+  duration_ms: 13.748357
+  type: 'test'
+  ...
+# Subtest: CBN-79 API: POST /api (para onde o técnico envia) não existe; a rota certa exige Bearer
+ok 281 - CBN-79 API: POST /api (para onde o técnico envia) não existe; a rota certa exige Bearer
+  ---
+  duration_ms: 74.202938
+  type: 'test'
+  ...
+# Subtest: CBN-80 API: corpo vazio vira {} e a validação aponta os campos que faltam
+ok 282 - CBN-80 API: corpo vazio vira {} e a validação aponta os campos que faltam
+  ---
+  duration_ms: 6.051464
+  type: 'test'
+  ...
+# Subtest: CBN-81 API: corpo acima de 8 MB (ex.: foto sem compressão) é recusado com 413
+ok 283 - CBN-81 API: corpo acima de 8 MB (ex.: foto sem compressão) é recusado com 413
+  ---
+  duration_ms: 96.139045
+  type: 'test'
+  ...
+# Subtest: CBN-82 middlewareValidacao: sem corpo nenhum (req.body ausente) aponta todos os campos
+ok 284 - CBN-82 middlewareValidacao: sem corpo nenhum (req.body ausente) aponta todos os campos
+  ---
+  duration_ms: 0.503334
+  type: 'test'
+  ...
+# Subtest: CBN-83 tratarErros: banco fora do ar vira 503; erro inesperado vira 500 sem expor detalhes
+ok 285 - CBN-83 tratarErros: banco fora do ar vira 503; erro inesperado vira 500 sem expor detalhes
+  ---
+  duration_ms: 0.215813
+  type: 'test'
+  ...
+# Subtest: CBN-84 criarChamado: pelo QR com GPS do aparelho, mantém o GPS e completa o endereço pelo poste
+ok 286 - CBN-84 criarChamado: pelo QR com GPS do aparelho, mantém o GPS e completa o endereço pelo poste
+  ---
+  duration_ms: 0.479682
+  type: 'test'
+  ...
+# Subtest: CBN-85 fecharChamado: com poste identificado, atualiza a ficha do poste na mesma transação
+ok 287 - CBN-85 fecharChamado: com poste identificado, atualiza a ficha do poste na mesma transação
+  ---
+  duration_ms: 0.470025
+  type: 'test'
+  ...
+# Subtest: CBN-86 validarFechamentoCampo: sem status e sem serviço gera um erro para cada
+ok 288 - CBN-86 validarFechamentoCampo: sem status e sem serviço gera um erro para cada
+  ---
+  duration_ms: 0.134461
+  type: 'test'
+  ...
+# Subtest: CBN-87 coordenadasValidas: valor limite dos dois lados de cada eixo e perto do zero
+ok 289 - CBN-87 coordenadasValidas: valor limite dos dois lados de cada eixo e perto do zero
+  ---
+  duration_ms: 0.142898
+  type: 'test'
+  ...
+# Subtest: CBN-88 validações recusam campos com tipo errado (número no lugar de texto)
+ok 290 - CBN-88 validações recusam campos com tipo errado (número no lugar de texto)
+  ---
+  duration_ms: 0.207179
+  type: 'test'
+  ...
+# Subtest: CBN-89 criarChamado: repassa foto, telefone, navegador e horário que o app envia
+ok 291 - CBN-89 criarChamado: repassa foto, telefone, navegador e horário que o app envia
+  ---
+  duration_ms: 0.170373
+  type: 'test'
+  ...
+# Subtest: CBN-90 criarChamado: pelo QR com só a latitude, completa as coordenadas pelo poste
+ok 292 - CBN-90 criarChamado: pelo QR com só a latitude, completa as coordenadas pelo poste
+  ---
+  duration_ms: 0.253855
+  type: 'test'
+  ...
+# Subtest: CBN-91 fecharChamado: grava foto, data e materiais informados e marca o poste no chamado
+ok 293 - CBN-91 fecharChamado: grava foto, data e materiais informados e marca o poste no chamado
+  ---
+  duration_ms: 0.43734
+  type: 'test'
+  ...
+# Subtest: CBN-92 API: um único campo faltando (ou vazio, ou nulo) já é recusado
+ok 294 - CBN-92 API: um único campo faltando (ou vazio, ou nulo) já é recusado
+  ---
+  duration_ms: 10.442299
+  type: 'test'
+  ...
+# Subtest: CBN-93 API: valor limite do corpo — exatamente 8 MB é aceito
+ok 295 - CBN-93 API: valor limite do corpo — exatamente 8 MB é aceito
+  ---
+  duration_ms: 75.260112
+  type: 'test'
+  ...
+# Subtest: CBA-01 flushQueue (cidadão): sem internet não lê a fila nem envia
+ok 296 - CBA-01 flushQueue (cidadão): sem internet não lê a fila nem envia
+  ---
+  duration_ms: 3.521962
+  type: 'test'
+  ...
+# Subtest: CBA-02 flushQueue (cidadão): endereço do servidor não configurado ("__...") não envia
+ok 297 - CBA-02 flushQueue (cidadão): endereço do servidor não configurado ("__...") não envia
+  ---
+  duration_ms: 1.035108
+  type: 'test'
+  ...
+# Subtest: CBA-03 flushQueue (cidadão): erro ao ler o banco do aparelho encerra sem enviar e sem lançar erro
+ok 298 - CBA-03 flushQueue (cidadão): erro ao ler o banco do aparelho encerra sem enviar e sem lançar erro
+  ---
+  duration_ms: 1.397964
+  type: 'test'
+  ...
+# Subtest: CBA-04 flushQueue (cidadão): fila vazia encerra sem enviar
+ok 299 - CBA-04 flushQueue (cidadão): fila vazia encerra sem enviar
+  ---
+  duration_ms: 0.949812
+  type: 'test'
+  ...
+# Subtest: CBA-05 flushQueue (cidadão): envio aceito (Apps Script) apaga o item e atualiza o aviso
+ok 300 - CBA-05 flushQueue (cidadão): envio aceito (Apps Script) apaga o item e atualiza o aviso
+  ---
+  duration_ms: 1.924785
+  type: 'test'
+  ...
+# Subtest: CBA-06 flushQueue (cidadão): recusa do servidor (Apps Script) mantém o item e soma 1 tentativa com o motivo
+ok 301 - CBA-06 flushQueue (cidadão): recusa do servidor (Apps Script) mantém o item e soma 1 tentativa com o motivo
+  ---
+  duration_ms: 1.340264
+  type: 'test'
+  ...
+# Subtest: CBA-07 flushQueue (cidadão): resposta vazia conta como recusa ("server error")
+ok 302 - CBA-07 flushQueue (cidadão): resposta vazia conta como recusa ("server error")
+  ---
+  duration_ms: 1.147118
+  type: 'test'
+  ...
+# Subtest: CBA-08 flushQueue (cidadão): erro de rede mantém o item, soma 1 tentativa e guarda a mensagem do erro
+ok 303 - CBA-08 flushQueue (cidadão): erro de rede mantém o item, soma 1 tentativa e guarda a mensagem do erro
+  ---
+  duration_ms: 1.255544
+  type: 'test'
+  ...
+# Subtest: CBA-09 flushQueue (cidadão): erro de rede sem mensagem é guardado como "network error"
+ok 304 - CBA-09 flushQueue (cidadão): erro de rede sem mensagem é guardado como "network error"
+  ---
+  duration_ms: 1.145119
+  type: 'test'
+  ...
+# Subtest: CBA-10 flushQueue (cidadão): valor limite — com 4 tentativas ainda envia; com 5 descarta sem enviar
+ok 305 - CBA-10 flushQueue (cidadão): valor limite — com 4 tentativas ainda envia; com 5 descarta sem enviar
+  ---
+  duration_ms: 3.861066
+  type: 'test'
+  ...
+# Subtest: CBA-11 flushQueue (cidadão): falha ao apagar um item descartado não interrompe a fila
+ok 306 - CBA-11 flushQueue (cidadão): falha ao apagar um item descartado não interrompe a fila
+  ---
+  duration_ms: 1.046883
+  type: 'test'
+  ...
+# Subtest: CBA-12 flushQueue (cidadão): falha ao gravar a tentativa depois de um erro de rede não interrompe a fila
+ok 307 - CBA-12 flushQueue (cidadão): falha ao gravar a tentativa depois de um erro de rede não interrompe a fila
+  ---
+  duration_ms: 1.215937
+  type: 'test'
+  ...
+# Subtest: CBA-13 flushQueue (cidadão): falha no 1º item não impede o envio do 2º
+ok 308 - CBA-13 flushQueue (cidadão): falha no 1º item não impede o envio do 2º
+  ---
+  duration_ms: 0.98339
+  type: 'test'
+  ...
+# Subtest: CBA-14 flushQueue (cidadão): reporte descartado após 5 tentativas deve avisar o cidadão
+not ok 309 - CBA-14 flushQueue (cidadão): reporte descartado após 5 tentativas deve avisar o cidadão # TODO Defeito DEF-03 — descarte silencioso (UC03 regra de negócio)
+  ---
+  duration_ms: 1.58864
+  type: 'test'
+  location: '/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apoio/casos-cliente.js:172:3'
+  failureType: 'testCodeFailure'
+  error: 'o reporte foi apagado e só houve console.warn, que o cidadão não vê'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apoio/casos-cliente.js:176:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CBA-15 flushQueue (cidadão): três sincronizações ao mesmo tempo enviam o reporte uma única vez
+not ok 310 - CBA-15 flushQueue (cidadão): três sincronizações ao mesmo tempo enviam o reporte uma única vez # TODO Defeito DEF-04 — falta trava contra execução simultânea
+  ---
+  duration_ms: 1.470166
+  type: 'test'
+  location: '/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apoio/casos-cliente.js:179:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    o mesmo protocolo foi enviado 3 vezes
+
+    3 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apoio/casos-cliente.js:182:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CBA-16 updatePendingBanner: esconde com 0; singular com 1; plural com 3
+ok 311 - CBA-16 updatePendingBanner: esconde com 0; singular com 1; plural com 3
+  ---
+  duration_ms: 4.087603
+  type: 'test'
+  ...
+# Subtest: CBA-17 updatePendingBanner: erro no banco ou tela sem o aviso não quebram o app
+ok 312 - CBA-17 updatePendingBanner: erro no banco ou tela sem o aviso não quebram o app
+  ---
+  duration_ms: 1.757871
+  type: 'test'
+  ...
+# Subtest: CBA-18 submitReport: segundo toque durante o envio é ignorado
+ok 313 - CBA-18 submitReport: segundo toque durante o envio é ignorado
+  ---
+  duration_ms: 1.396559
+  type: 'test'
+  ...
+# Subtest: CBA-19 submitReport: com internet e envio aceito (Apps Script), mostra "enviado" sem gravar na fila
+ok 314 - CBA-19 submitReport: com internet e envio aceito (Apps Script), mostra "enviado" sem gravar na fila
+  ---
+  duration_ms: 1.156011
+  type: 'test'
+  ...
+# Subtest: CBA-20 submitReport: com internet e recusa (Apps Script), guarda na fila
+ok 315 - CBA-20 submitReport: com internet e recusa (Apps Script), guarda na fila
+  ---
+  duration_ms: 1.185864
+  type: 'test'
+  ...
+# Subtest: CBA-21 submitReport: com internet e erro de rede, guarda na fila
+ok 316 - CBA-21 submitReport: com internet e erro de rede, guarda na fila
+  ---
+  duration_ms: 1.079482
+  type: 'test'
+  ...
+# Subtest: CBA-22 submitReport: envio e gravação falham — mensagem de erro e botão liberado (UC01-E1)
+ok 317 - CBA-22 submitReport: envio e gravação falham — mensagem de erro e botão liberado (UC01-E1)
+  ---
+  duration_ms: 1.157479
+  type: 'test'
+  ...
+# Subtest: CBA-23 submitReport: sem internet grava direto na fila, sem tentar enviar
+ok 318 - CBA-23 submitReport: sem internet grava direto na fila, sem tentar enviar
+  ---
+  duration_ms: 0.962654
+  type: 'test'
+  ...
+# Subtest: CBA-24 submitReport: sem internet e sem conseguir gravar — mensagem de erro (UC01-E1)
+ok 319 - CBA-24 submitReport: sem internet e sem conseguir gravar — mensagem de erro (UC01-E1)
+  ---
+  duration_ms: 1.242447
+  type: 'test'
+  ...
+# Subtest: CBA-47 submitReport: durante o envio o botão fica travado e marcado "Enviando…"
+ok 320 - CBA-47 submitReport: durante o envio o botão fica travado e marcado "Enviando…"
+  ---
+  duration_ms: 1.035654
+  type: 'test'
+  ...
+# Subtest: CBA-25 submitReport: com internet e servidor não configurado ("__..."), guarda na fila
+ok 321 - CBA-25 submitReport: com internet e servidor não configurado ("__..."), guarda na fila
+  ---
+  duration_ms: 0.967101
+  type: 'test'
+  ...
+# Subtest: CBA-46 submitReport: recusa sem motivo é registrada como "server error" e guardada na fila
+ok 322 - CBA-46 submitReport: recusa sem motivo é registrada como "server error" e guardada na fila
+  ---
+  duration_ms: 2.002901
+  type: 'test'
+  ...
+# Subtest: CBA-26 postReport: envia ao endereço do Apps Script no formato que ele aceita
+ok 323 - CBA-26 postReport: envia ao endereço do Apps Script no formato que ele aceita
+  ---
+  duration_ms: 1.897537
+  type: 'test'
+  ...
+# Subtest: CBA-27 postReport: limite de 60 s, timer limpo e resposta lida
+ok 324 - CBA-27 postReport: limite de 60 s, timer limpo e resposta lida
+  ---
+  duration_ms: 1.336653
+  type: 'test'
+  ...
+# Subtest: CBA-28 postReport: resposta que não é JSON vira recusa ("resposta inválida do servidor")
+ok 325 - CBA-28 postReport: resposta que não é JSON vira recusa ("resposta inválida do servidor")
+  ---
+  duration_ms: 1.254879
+  type: 'test'
+  ...
+# Subtest: CBA-29 postReport: erro de rede é repassado e o timer é limpo
+ok 326 - CBA-29 postReport: erro de rede é repassado e o timer é limpo
+  ---
+  duration_ms: 1.624105
+  type: 'test'
+  ...
+# Subtest: CBA-30 postReport: depois de 60 s sem resposta a requisição é cancelada
+ok 327 - CBA-30 postReport: depois de 60 s sem resposta a requisição é cancelada
+  ---
+  duration_ms: 28.064113
+  type: 'test'
+  ...
+# Subtest: CBA-31 generateProtocol: formato IC-AAMMDD-XXXXX com zero à esquerda no mês e no dia
+ok 328 - CBA-31 generateProtocol: formato IC-AAMMDD-XXXXX com zero à esquerda no mês e no dia
+  ---
+  duration_ms: 1.874909
+  type: 'test'
+  ...
+# Subtest: CBA-32 buildPayload: a mensagem do reporte leva protocolo, tipo, GPS, foto e textos limpos
+ok 329 - CBA-32 buildPayload: a mensagem do reporte leva protocolo, tipo, GPS, foto e textos limpos
+  ---
+  duration_ms: 8.13363
+  type: 'test'
+  ...
+# Subtest: CBA-33 flushQueue (técnico): sem internet não envia e não atualiza o aviso
+ok 330 - CBA-33 flushQueue (técnico): sem internet não envia e não atualiza o aviso
+  ---
+  duration_ms: 2.754915
+  type: 'test'
+  ...
+# Subtest: CBA-34 flushQueue (técnico): sem sessão (sem PIN) não envia
+ok 331 - CBA-34 flushQueue (técnico): sem sessão (sem PIN) não envia
+  ---
+  duration_ms: 1.255334
+  type: 'test'
+  ...
+# Subtest: CBA-35 flushQueue (técnico): fila vazia libera a trava e atualiza o aviso
+ok 332 - CBA-35 flushQueue (técnico): fila vazia libera a trava e atualiza o aviso
+  ---
+  duration_ms: 1.396901
+  type: 'test'
+  ...
+# Subtest: CBA-36 flushQueue (técnico): todos aceitos (Apps Script) são apagados na ordem da fila
+ok 333 - CBA-36 flushQueue (técnico): todos aceitos (Apps Script) são apagados na ordem da fila
+  ---
+  duration_ms: 2.135868
+  type: 'test'
+  ...
+# Subtest: CBA-37 flushQueue (técnico): sessão expirada (Apps Script) interrompe e mantém a fila
+ok 334 - CBA-37 flushQueue (técnico): sessão expirada (Apps Script) interrompe e mantém a fila
+  ---
+  duration_ms: 2.076531
+  type: 'test'
+  ...
+# Subtest: CBA-38 flushQueue (técnico): erro de rede interrompe e mantém a fila
+ok 335 - CBA-38 flushQueue (técnico): erro de rede interrompe e mantém a fila
+  ---
+  duration_ms: 1.411687
+  type: 'test'
+  ...
+# Subtest: CBA-39 flushQueue (técnico): três sincronizações ao mesmo tempo enviam cada fechamento uma vez (trava)
+ok 336 - CBA-39 flushQueue (técnico): três sincronizações ao mesmo tempo enviam cada fechamento uma vez (trava)
+  ---
+  duration_ms: 1.417978
+  type: 'test'
+  ...
+# Subtest: CBA-40 flushQueue (técnico): erro ao ler a fila libera a trava, mas o erro escapa da função
+ok 337 - CBA-40 flushQueue (técnico): erro ao ler a fila libera a trava, mas o erro escapa da função
+  ---
+  duration_ms: 1.53621
+  type: 'test'
+  ...
+# Subtest: CBA-41 flushQueue (técnico): erro do servidor em um fechamento não trava os seguintes
+ok 338 - CBA-41 flushQueue (técnico): erro do servidor em um fechamento não trava os seguintes
+  ---
+  duration_ms: 1.735137
+  type: 'test'
+  ...
+# Subtest: CBA-42 apiFetchTO: fechamento vai ao endereço e formato do Apps Script
+ok 339 - CBA-42 apiFetchTO: fechamento vai ao endereço e formato do Apps Script
+  ---
+  duration_ms: 2.316372
+  type: 'test'
+  ...
+# Subtest: CBA-43 apiFetchTO: usa 15 s por padrão, limpa o timer e cancela ao fim do tempo
+ok 340 - CBA-43 apiFetchTO: usa 15 s por padrão, limpa o timer e cancela ao fim do tempo
+  ---
+  duration_ms: 1.6443
+  type: 'test'
+  ...
+# Subtest: CBA-44 renderPendingBanner: esconde com 0; singular/plural; "enviando…" e "sem sinal"; tela sem aviso
+ok 341 - CBA-44 renderPendingBanner: esconde com 0; singular/plural; "enviando…" e "sem sinal"; tela sem aviso
+  ---
+  duration_ms: 3.53294
+  type: 'test'
+  ...
+# Subtest: CBA-45 queueCount: conta a fila e devolve 0 se o banco falhar (o limite de 10 deixa de valer)
+ok 342 - CBA-45 queueCount: conta a fila e devolve 0 se o banco falhar (o limite de 10 deixa de valer)
+  ---
+  duration_ms: 1.076095
+  type: 'test'
+  ...
+# Subtest: CBA-50 flushQueue (técnico): reenvio que o script responde "ja_fechado" deve sair da fila
+ok 343 - CBA-50 flushQueue (técnico): reenvio que o script responde "ja_fechado" deve sair da fila
+  ---
+  duration_ms: 1.374363
+  type: 'test'
+  ...
+# Subtest: CBA-51 integração (cidadão ↔ dublê do Apps Script): flushQueue e postReport reais esvaziam a fila
+ok 344 - CBA-51 integração (cidadão ↔ dublê do Apps Script): flushQueue e postReport reais esvaziam a fila
+  ---
+  duration_ms: 63.247871
+  type: 'test'
+  ...
+# Subtest: CBA-52 integração (cidadão ↔ dublê): resposta perdida e reenvio geram um único registro
+not ok 345 - CBA-52 integração (cidadão ↔ dublê): resposta perdida e reenvio geram um único registro # TODO Defeito DEF-11 — sem identificador único, a duplicidade depende de o script descartar protocolo repetido
+  ---
+  duration_ms: 16.683015
+  type: 'test'
+  location: '/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apps-script/caixa-branca/cliente.test.js:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    linhas na planilha com o mesmo protocolo: 2
+
+    2 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/testes-offline/apps-script/caixa-branca/cliente.test.js:60:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CBA-53 integração (técnico ↔ dublê): fechamento na fila é registrado e sai da fila
+ok 346 - CBA-53 integração (técnico ↔ dublê): fechamento na fila é registrado e sai da fila
+  ---
+  duration_ms: 9.934308
+  type: 'test'
+  ...
+# Subtest: CU-01 [caixa-preta | fluxo principal] cadastra um gestor com o PIN guardado só como hash, que o login reconhece
+ok 347 - CU-01 [caixa-preta | fluxo principal] cadastra um gestor com o PIN guardado só como hash, que o login reconhece
+  ---
+  duration_ms: 99.231517
+  type: 'test'
+  ...
+# Subtest: CU-02 [caixa-preta | fluxo alternativo] mesmo nome e perfil troca o PIN e reativa, sem duplicar
+ok 348 - CU-02 [caixa-preta | fluxo alternativo] mesmo nome e perfil troca o PIN e reativa, sem duplicar
+  ---
+  duration_ms: 138.584659
+  type: 'test'
+  ...
+# Subtest: CU-03 [caixa-preta | partição inválida e valor limite] perfil, PIN e nome inválidos são recusados antes de tocar no banco
+ok 349 - CU-03 [caixa-preta | partição inválida e valor limite] perfil, PIN e nome inválidos são recusados antes de tocar no banco
+  ---
+  duration_ms: 44.123645
+  type: 'test'
+  ...
+# Subtest: CU-04 [caixa-preta | risco: login com o usuário errado] PIN já usado por outro usuário ativo é recusado
+ok 350 - CU-04 [caixa-preta | risco: login com o usuário errado] PIN já usado por outro usuário ativo é recusado
+  ---
+  duration_ms: 130.519103
+  type: 'test'
+  ...
+# Subtest: CU-05 [caixa-preta | fluxo principal e exceção] desativar tira o acesso; usuário inexistente é avisado
+ok 351 - CU-05 [caixa-preta | fluxo principal e exceção] desativar tira o acesso; usuário inexistente é avisado
+  ---
+  duration_ms: 48.378869
+  type: 'test'
+  ...
+# Subtest: CU-06 [caixa-preta | partição] argumentos da linha de comando; o PIN mantém o zero à esquerda
+ok 352 - CU-06 [caixa-preta | partição] argumentos da linha de comando; o PIN mantém o zero à esquerda
+  ---
+  duration_ms: 0.783157
+  type: 'test'
+  ...
+1..352
+# tests 378
+# suites 5
+# pass 371
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 7
+# duration_ms 8098.756771
+# start of coverage report
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# file                              | line % | branch % | funcs % | uncovered lines
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# public                            |        |          |         |
+#  js                               |        |          |         |
+#   cidadao                         |        |          |         |
+#    application                    |        |          |         |
+#     EnviarReporte.js              | 100.00 |   100.00 |  100.00 |
+#     SincronizarFila.js            |  67.69 |    37.50 |  100.00 | 25 27-46
+#    domain                         |        |          |         |
+#     Report.js                     |  90.76 |    83.33 |   85.71 | 22-26 37-40 91-92
+#    infrastructure                 |        |          |         |
+#     GeolocationService.js         |  42.86 |   100.00 |   20.00 | 18-20 23-24 27-48 51-55
+#  shared                           |        |          |         |
+#   infrastructure                  |        |          |         |
+#    ApiClient.js                   | 100.00 |   100.00 |  100.00 |
+#  tecnico                          |        |          |         |
+#   js                              |        |          |         |
+#    application                    |        |          |         |
+#     CarregarPainel.js             |  94.29 |    39.13 |   54.55 | 12-13 16-17
+#     CarregarRota.js               | 100.00 |   100.00 |  100.00 |
+#     FecharAdministrativamente.js  | 100.00 |    90.91 |  100.00 |
+#    domain                         |        |          |         |
+#     AdminClose.js                 | 100.00 |    50.00 |  100.00 |
+#     Close.js                      |  25.00 |    66.67 |   25.00 | 10-14 18-48 51-56
+#     Ticket.js                     |  98.80 |    89.74 |  100.00 | 71
+#    infrastructure                 |        |          |         |
+#     AcoesApiNode.js               | 100.00 |    73.44 |  100.00 |
+#    presentation                   |        |          |         |
+#     ListView.js                   |  77.78 |    60.00 |   50.00 | 14-15 23-26
+#     MapView.js                    |  61.22 |    77.78 |   75.00 | 30-48
+# scripts                           |        |          |         |
+#  ci                               |        |          |         |
+#   resumo-selenium.mjs             |  76.74 |    66.67 |  100.00 | 34-43
+# server                            |        |          |         |
+#  scripts                          |        |          |         |
+#   cadastrar-usuario.js            |  84.78 |    91.18 |   83.33 | 75-88
+#  src                              |        |          |         |
+#   app.js                          |  94.42 |    85.71 |   95.00 | 88-91 140-141 191-195
+#   application                     |        |          |         |
+#    errors                         |        |          |         |
+#     Conflito.js                   | 100.00 |   100.00 |  100.00 |
+#     index.js                      | 100.00 |   100.00 |  100.00 |
+#     NaoEncontrado.js              | 100.00 |   100.00 |  100.00 |
+#     SemPermissao.js               | 100.00 |   100.00 |  100.00 |
+#    services                       |        |          |         |
+#     AuthService.js                |  98.04 |    88.24 |  100.00 | 82-83
+#     ChamadoService.js             |  97.56 |    91.11 |  100.00 | 125-126 134-135
+#     EstoqueService.js             |  98.44 |    91.67 |  100.00 | 43-44
+#     FechamentoService.js          | 100.00 |    96.92 |  100.00 |
+#     PosteService.js               |  86.59 |    45.45 |  100.00 | 14-15 24-30 55-56
+#   domain                          |        |          |         |
+#    Chamado.js                     | 100.00 |   100.00 |  100.00 |
+#    Fechamento.js                  | 100.00 |   100.00 |  100.00 |
+#    ItemEstoque.js                 |  88.00 |    33.33 |  100.00 | 24-25 33-34 36-37
+#    Missao.js                      |  84.48 |    56.25 |  100.00 | 9-10 12-13 15 19-20 22-23
+#    Poste.js                       |  72.55 |   100.00 |   50.00 | 32-45
+#    Tentativa.js                   |  83.33 |    50.00 |  100.00 | 10-11 13-14
+#   infrastructure                  |        |          |         |
+#    config                         |        |          |         |
+#     env.js                        | 100.00 |   100.00 |  100.00 |
+#    database                       |        |          |         |
+#     pool.js                       | 100.00 |    87.50 |  100.00 |
+#     transacao.js                  |  94.59 |    71.43 |  100.00 | 27-28
+#    repositories                   |        |          |         |
+#     ChamadoRepository.js          |  98.50 |    76.00 |  100.00 | 96-97
+#     EstoqueRepository.js          |  99.04 |    84.78 |  100.00 | 123-124
+#     FechamentoRepository.js       | 100.00 |    90.91 |  100.00 |
+#     PosteRepository.js            | 100.00 |    93.94 |  100.00 |
+#     SessaoRepository.js           | 100.00 |    71.43 |  100.00 |
+#     TentativaRepository.js        |  85.29 |   100.00 |   66.67 | 35-44
+#     UsuarioRepository.js          | 100.00 |   100.00 |  100.00 |
+#    security                       |        |          |         |
+#     gerarToken.js                 | 100.00 |   100.00 |  100.00 |
+#     hashPin.js                    |  96.67 |    46.67 |  100.00 | 53-54
+#    storage                        |        |          |         |
+#     FotoStorage.js                |  91.18 |    76.19 |  100.00 | 45-46 54-58 93-94
+#   presentation                    |        |          |         |
+#    controllers                    |        |          |         |
+#     AuthController.js             |  94.74 |    66.67 |  100.00 | 18-19
+#     ChamadoController.js          |  91.67 |    66.67 |  100.00 | 31-32 53-54 62-63
+#     EstoqueController.js          |  91.78 |    66.67 |  100.00 | 13-14 35-36 53-54
+#     FechamentoController.js       | 100.00 |   100.00 |  100.00 |
+#     FotoController.js             | 100.00 |   100.00 |  100.00 |
+#     PosteController.js            |  90.00 |    71.43 |  100.00 | 13-14 32-33
+#    middlewares                    |        |          |         |
+#     autenticar.js                 | 100.00 |   100.00 |  100.00 |
+#     limitarTentativas.js          | 100.00 |    90.00 |  100.00 |
+#     tratarErros.js                | 100.00 |   100.00 |  100.00 |
+#     validar.js                    | 100.00 |   100.00 |  100.00 |
+#    routes                         |        |          |         |
+#     auth.routes.js                | 100.00 |   100.00 |  100.00 |
+#     chamados.routes.js            | 100.00 |   100.00 |  100.00 |
+#     estoque.routes.js             | 100.00 |   100.00 |  100.00 |
+#     fotos.routes.js               | 100.00 |   100.00 |  100.00 |
+#     postes.routes.js              | 100.00 |   100.00 |  100.00 |
+#    views                          |        |          |         |
+#     chamado.view.js               | 100.00 |    77.78 |  100.00 |
+#     resposta.js                   | 100.00 |   100.00 |  100.00 |
+#     tentativa.view.js             | 100.00 |    25.00 |  100.00 |
+#  tests                            |        |          |         |
+#   almoxarifado                    |        |          |         |
+#    estoque-mysql.test.js          | 100.00 |   100.00 |  100.00 |
+#    retorno-missao.test.js         | 100.00 |   100.00 |  100.00 |
+#   busca-poste.test.js             | 100.00 |   100.00 |  100.00 |
+#   ci                              |        |          |         |
+#    resumo-selenium.test.mjs       | 100.00 |   100.00 |  100.00 |
+#   database.test.js                | 100.00 |    91.67 |  100.00 |
+#   domain.test.js                  | 100.00 |   100.00 |  100.00 |
+#   fechamento-administrativo       |        |          |         |
+#    cliente.test.js                | 100.00 |   100.00 |   83.33 |
+#    servidor.test.js               | 100.00 |   100.00 |   90.00 |
+#   fechamento-cobertura.test.js    | 100.00 |    97.50 |   86.05 |
+#   fechar-os                       |        |          |         |
+#    api.test.js                    | 100.00 |    93.75 |  100.00 |
+#    banco-simulado.js              |  95.62 |    86.44 |   90.70 | 57-59 61-62 108
+#    cliente.test.js                | 100.00 |    96.77 |  100.00 |
+#    dominio.test.js                | 100.00 |   100.00 |  100.00 |
+#    fixture.js                     | 100.00 |   100.00 |  100.00 |
+#    servico.test.js                | 100.00 |    94.12 |   93.75 |
+#   fotos                           |        |          |         |
+#    fotos.test.js                  |  99.33 |    93.55 |  100.00 | 41
+#   helpers                         |        |          |         |
+#    administrative-fixture.js      | 100.00 |    96.15 |  100.00 |
+#   integracao-sistema.test.js      |  98.07 |    77.55 |   93.33 | 64-65 661-672
+#   logout-tecnico.test.js          | 100.00 |   100.00 |  100.00 |
+#   migracoes                       |        |          |         |
+#    migracoes-mysql.test.js        |  97.30 |    62.96 |  100.00 | 59-61
+#   mysql-repositories.test.js      | 100.00 |   100.00 |  100.00 |
+#   painel-client.test.js           | 100.00 |   100.00 |  100.00 |
+#   postes                          |        |          |         |
+#    listar-postes.test.js          | 100.00 |   100.00 |  100.00 |
+#    poste-mysql.test.js            | 100.00 |    91.67 |  100.00 |
+#   relatorio-atendimentos          |        |          |         |
+#    relatorio.test.js              | 100.00 |   100.00 |  100.00 |
+#   relatorio-tentativas            |        |          |         |
+#    tentativas.test.js             | 100.00 |   100.00 |  100.00 |
+#   reportar-defeito                |        |          |         |
+#    api.test.js                    | 100.00 |   100.00 |  100.00 |
+#    banco-simulado.js              |  98.41 |    95.24 |  100.00 | 37
+#    cliente.test.js                | 100.00 |   100.00 |   91.67 |
+#    dominio.test.js                | 100.00 |   100.00 |  100.00 |
+#    fixture.js                     | 100.00 |   100.00 |  100.00 |
+#    servico.test.js                | 100.00 |   100.00 |   94.44 |
+#   rota-do-dia                     |        |          |         |
+#    rota.test.js                   | 100.00 |   100.00 |  100.00 |
+#   services.test.js                | 100.00 |   100.00 |  100.00 |
+#   suite-cts.test.js               |  91.67 |    70.59 |   92.59 | 18 31-45 54-67 69 74-75 316-317 387-389
+#   telas-api-node                  |        |          |         |
+#    acoes-api-node.test.js         | 100.00 |    95.12 |  100.00 |
+#    apoio                          |        |          |         |
+#     api-em-memoria.js             |  86.79 |    85.71 |   90.74 | 35-44 124-125 128-129 133-139
+#    integracao.test.js             | 100.00 |   100.00 |  100.00 |
+#    tela-tecnico.test.js           | 100.00 |    94.59 |   88.57 |
+#   testes-offline                  |        |          |         |
+#    api-node                       |        |          |         |
+#     caixa-branca                  |        |          |         |
+#      cliente.test.js              | 100.00 |    90.48 |  100.00 |
+#      servidor.test.js             | 100.00 |    98.85 |   98.70 |
+#    apoio                          |        |          |         |
+#     casos-cliente.js              | 100.00 |    96.26 |  100.00 |
+#     dubles-cliente.js             | 100.00 |    95.77 |   91.38 |
+#     extrair-funcao.js             |  78.29 |    84.09 |   70.00 | 65 115 117-120 124-150
+#     servidor-teste.js             |  86.15 |    63.31 |   69.12 | 53-66 111-113 124 155-158 161-163 263-265 312-314 324-327 367-373 386-387 393-397 425-429 431-433 436-438 440 444-446
+#    apps-script                    |        |          |         |
+#     caixa-branca                  |        |          |         |
+#      cliente.test.js              | 100.00 |   100.00 |  100.00 |
+#   usuarios                        |        |          |         |
+#    cadastrar-usuario.test.js      |  99.05 |    96.15 |  100.00 | 36
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# all files                         |  95.89 |    87.13 |   93.88 |
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report

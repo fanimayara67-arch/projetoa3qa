@@ -1,0 +1,97 @@
+▶ Migrações num MySQL vazio
+  ✖ MG-01 [Caixa preta | deploy] A 001 e a 002 rodam num banco vazio e criam as 12 tabelas (68.398378ms)
+  ✖ MG-02 [Caixa branca | risco] Rodar as migrações de novo não dá erro nem apaga dados (7.849538ms)
+  ✖ MG-03 [Caixa branca] chamados.id guarda o UUID gerado no celular (36 caracteres) (5.675293ms)
+  ✖ MG-04 [Caixa branca] Os índices de busca existem (status e poste do chamado, sessões, tentativas) (3.55728ms)
+✖ Migrações num MySQL vazio (124.302591ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.040139
+
+✖ failing tests:
+
+test at server/tests/migracoes/migracoes-mysql.test.js:73:3
+✖ MG-01 [Caixa preta | deploy] A 001 e a 002 rodam num banco vazio e criam as 12 tabelas (68.398378ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted rejection: a migração 001_inicial_mysql.sql falhou num MySQL vazio
+  Actual message: "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UUID PRIMARY KEY,
+    protocolo    VARCHAR(30) UNIQUE NOT NULL,
+    tipo         VAR' at line 3"
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/migracoes/migracoes-mysql.test.js:76:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UUID PRIMARY KEY,
+      protocolo    VARCHAR(30) UNIQUE NOT NULL,
+      tipo         VAR' at line 3
+        at aplicar (/home/claude/repo-novo/projetoa3qa/server/tests/migracoes/migracoes-mysql.test.js:43:17)
+        at TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/migracoes/migracoes-mysql.test.js:76:34)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async Promise.all (index 0)
+        at async Suite.run (node:internal/test_runner/test:1442:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3),
+    expected: undefined,
+    operator: 'doesNotReject',
+    diff: 'simple'
+  }
+
+test at server/tests/migracoes/migracoes-mysql.test.js:82:3
+✖ MG-02 [Caixa branca | risco] Rodar as migrações de novo não dá erro nem apaga dados (7.849538ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted rejection: a migração 001_inicial_mysql.sql não pode ser aplicada duas vezes
+  Actual message: "Duplicate key name 'idx_sessoes_expira'"
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/migracoes/migracoes-mysql.test.js:86:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: Duplicate key name 'idx_sessoes_expira'
+        at aplicar (/home/claude/repo-novo/projetoa3qa/server/tests/migracoes/migracoes-mysql.test.js:43:17)
+        at TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/migracoes/migracoes-mysql.test.js:86:34)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: undefined,
+    operator: 'doesNotReject',
+    diff: 'simple'
+  }
+
+test at server/tests/migracoes/migracoes-mysql.test.js:92:3
+✖ MG-03 [Caixa branca] chamados.id guarda o UUID gerado no celular (36 caracteres) (5.675293ms)
+  AssertionError [ERR_ASSERTION]: a coluna chamados.id não existe
+      at TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/migracoes/migracoes-mysql.test.js:95:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at server/tests/migracoes/migracoes-mysql.test.js:100:3
+✖ MG-04 [Caixa branca] Os índices de busca existem (status e poste do chamado, sessões, tentativas) (3.55728ms)
+  AssertionError [ERR_ASSERTION]: falta o índice idx_chamados_poste
+      at TestContext.<anonymous> (/home/claude/repo-novo/projetoa3qa/server/tests/migracoes/migracoes-mysql.test.js:108:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

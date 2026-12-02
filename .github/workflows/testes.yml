@@ -51,8 +51,8 @@ jobs:
 
       # Cria as tabelas de login (usuarios, sessoes, tentativas_login) e o técnico de teste com PIN 0123,
       # que é o que os testes com banco de verdade usam.
-      # Obs.: a migration 001_inicial_mysql.sql ainda não roda num MySQL vazio (tem tipos do PostgreSQL,
-      # como UUID), por isso não é aplicada aqui.
+      # As migrações oficiais (001 e 002) são testadas à parte, num banco próprio, pelos casos
+      # MG-01 a MG-04 (server/tests/migracoes), que rodam dentro do npm test.
       - name: Preparar o banco de teste
         run: node server/scripts/setup-auth-mysql.js
 
